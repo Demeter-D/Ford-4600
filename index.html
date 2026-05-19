@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#003a78" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Ford 4600" />
+<title>Ford 4600 — Owner's Workshop Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3ede0;
+    --paper-2: #ece4d0;
+    --paper-3: #e3d9c0;
+    --ink: #1c2840;
+    --ink-2: #3b4660;
+    --ink-3: #7b7565;
+    --ink-soft: #b6ad97;
+    --rule: #c9bfa9;
+    --rule-strong: #1c2840;
+    --blue: #003a78;
+    --blue-2: #1a4f8f;
+    --blue-soft: #cad6e6;
+    --red: #b8392e;
+    --gold: #b58a3a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: "Newsreader", Georgia, serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+  body { min-height: 100vh; min-height: 100dvh; overflow-x: hidden; font-size: 17px; line-height: 1.55; }
+  body.no-scroll { overflow: hidden; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .display { font-family: "Playfair Display", "Times New Roman", serif; }
+  .sans { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+  ::selection { background: var(--blue); color: var(--paper); }
+
+  /* Decorative double rule */
+  .rule-2 { border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); height: 4px; margin: 12px 0; }
+  .rule-1 { border-top: 1px solid var(--rule-strong); margin: 16px 0; }
+  .rule-dot { border-top: 1px dashed var(--rule); margin: 14px 0; }
+
+  /* App shell */
+  .app { display: grid; grid-template-columns: 290px 1fr; min-height: 100vh; min-height: 100dvh; }
+
+  /* Sidebar */
+  .rail {
+    background: var(--paper); color: var(--ink); padding: 28px 26px;
+    position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 22px;
+    border-right: 1px solid var(--rule-strong);
+  }
+  .brand { padding-bottom: 14px; border-bottom: 1px double var(--rule-strong); }
+  .brand-eyebrow { font-family: "IBM Plex Sans"; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; }
+  .brand-title { font-family: "Playfair Display"; font-weight: 800; font-size: 38px; line-height: 0.95; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+  .brand-title .it { font-style: italic; font-weight: 500; }
+  .brand-num { font-family: "Playfair Display"; font-weight: 800; font-size: 56px; color: var(--blue); line-height: 0.9; letter-spacing: -0.02em; margin-top: 2px; }
+  .brand-sub { font-family: "IBM Plex Mono"; font-size: 11px; color: var(--ink-3); margin-top: 10px; line-height: 1.6; letter-spacing: 0.02em; }
+
+  .nav { display: flex; flex-direction: column; gap: 0; }
+  .nav-group { font-family: "IBM Plex Sans"; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); padding: 14px 0 8px; }
+  .nav-item {
+    display: grid; grid-template-columns: 38px 1fr; align-items: baseline; gap: 8px;
+    padding: 9px 4px 9px 0; border: none; background: transparent; color: var(--ink-2); text-align: left;
+    font-family: "Newsreader"; font-size: 16px; cursor: pointer; min-height: 44px;
+    border-bottom: 1px dotted var(--rule); transition: all 120ms ease;
+  }
+  .nav-item:last-child { border-bottom: 1px dotted var(--rule); }
+  .nav-item .num {
+    font-family: "Playfair Display"; font-weight: 600; font-style: italic;
+    font-size: 18px; color: var(--ink-3); letter-spacing: 0.02em;
+  }
+  .nav-item:hover { color: var(--blue); }
+  .nav-item:hover .num { color: var(--blue); }
+  .nav-item.active { color: var(--blue); font-weight: 600; }
+  .nav-item.active .num { color: var(--blue); font-weight: 700; }
+
+  .rail-foot {
+    margin-top: auto; padding-top: 14px; border-top: 1px dotted var(--rule);
+    font-family: "IBM Plex Sans"; font-size: 10.5px; color: var(--ink-3); line-height: 1.7; letter-spacing: 0.02em;
+  }
+
+  /* Mobile topbar */
+  .topbar { display: none; }
+  .scrim { display: none; }
+  @media (max-width: 880px) {
+    .app { grid-template-columns: 1fr; }
+    .topbar {
+      display: flex; flex-direction: column;
+      position: sticky; top: 0; z-index: 40;
+      background: var(--paper); color: var(--ink);
+      padding: calc(env(safe-area-inset-top, 0) + 10px) 16px 0;
+      padding-left: calc(env(safe-area-inset-left, 0) + 16px);
+      padding-right: calc(env(safe-area-inset-right, 0) + 16px);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0 10px; }
+    .topbar-brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .topbar-mark { font-family: "Playfair Display"; font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: -0.01em; color: var(--ink); }
+    .topbar-mark .it { font-style: italic; font-weight: 500; }
+    .topbar-num { font-family: "Playfair Display"; font-weight: 800; font-size: 22px; color: var(--blue); letter-spacing: -0.02em; }
+    .topbar-active { text-align: right; max-width: 50%; font-family: "IBM Plex Sans"; font-size: 10px; color: var(--ink-3); letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.3; }
+    .topbar-active strong { display: block; font-family: "Newsreader"; font-style: italic; font-size: 14px; font-weight: 500; color: var(--blue); letter-spacing: 0; text-transform: none; margin-top: 2px; }
+    .menu-btn {
+      background: transparent; border: 1px solid var(--ink); color: var(--ink);
+      width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; padding: 0;
+      font-family: inherit; flex-shrink: 0;
+    }
+    .menu-btn:active { background: var(--paper-2); }
+    .menu-btn svg { width: 20px; height: 20px; }
+
+    .rail {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: 86vw; max-width: 320px; height: 100vh; height: 100dvh;
+      z-index: 60; transform: translateX(-100%); transition: transform 240ms ease;
+      padding: calc(env(safe-area-inset-top, 0) + 22px) 26px calc(env(safe-area-inset-bottom, 0) + 22px);
+      padding-left: calc(env(safe-area-inset-left, 0) + 26px);
+      box-shadow: 0 0 40px rgba(28, 40, 64, 0.25);
+    }
+    .rail.open { transform: translateX(0); }
+    .scrim {
+      display: block; position: fixed; inset: 0; background: rgba(28, 40, 64, 0.35); z-index: 50;
+      opacity: 0; pointer-events: none; transition: opacity 240ms ease;
+    }
+    .scrim.show { opacity: 1; pointer-events: auto; }
+    .rail-close {
+      align-self: flex-end; background: transparent; border: 1px solid var(--ink); color: var(--ink);
+      width: 36px; height: 36px; cursor: pointer; padding: 0; display: grid; place-items: center; margin-top: -8px;
+    }
+  }
+  @media (min-width: 881px) { .rail-close { display: none; } }
+
+  /* Main */
+  main { padding: 0; min-width: 0; }
+  .doc { max-width: 940px; margin: 0 auto; padding: 56px 60px 120px; }
+  @media (max-width: 880px) {
+    .doc { padding: 28px 22px 80px;
+      padding-left: calc(env(safe-area-inset-left, 0) + 22px);
+      padding-right: calc(env(safe-area-inset-right, 0) + 22px);
+    }
+  }
+
+  /* Hero */
+  .hero { padding: 16px 0 0; text-align: center; }
+  .hero-eyebrow { font-family: "IBM Plex Sans"; font-size: 11px; letter-spacing: 0.32em; color: var(--ink-3); text-transform: uppercase; margin-bottom: 28px; }
+  .hero-double-rule {
+    border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); height: 6px;
+    margin: 14px auto 28px; max-width: 480px;
+  }
+  .hero-make { font-family: "Playfair Display"; font-weight: 500; font-style: italic; font-size: clamp(22px, 5vw, 32px); color: var(--ink-2); line-height: 1; letter-spacing: 0.01em; }
+  .hero-model { font-family: "Playfair Display"; font-weight: 900; font-size: clamp(96px, 22vw, 200px); line-height: 0.86; color: var(--blue); letter-spacing: -0.04em; margin: 8px 0 12px; }
+  .hero-subline { font-family: "Newsreader"; font-style: italic; font-size: clamp(15px, 3.5vw, 19px); color: var(--ink-2); max-width: 56ch; margin: 0 auto; line-height: 1.5; }
+  .hero-tag-row { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 26px; }
+  .hero-tag { font-family: "IBM Plex Sans"; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); }
+  .hero-tag::before { content: "·  "; color: var(--ink-soft); }
+  .hero-tag:first-child::before { content: ""; }
+
+  /* Meta strip */
+  .meta-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0; margin: 44px 0 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+  .meta-cell { padding: 14px 16px; border-right: 1px dotted var(--rule); }
+  .meta-cell:last-child { border-right: none; }
+  .meta-k { font-family: "IBM Plex Sans"; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+  .meta-v { font-family: "Playfair Display"; font-weight: 700; font-size: 17px; color: var(--ink); line-height: 1.1; }
+  .meta-v.mono { font-family: "IBM Plex Mono"; font-weight: 600; font-size: 13px; }
+
+  /* Chapter marker (Roman numerals) */
+  .chapter { text-align: center; margin: 0 0 32px; padding-bottom: 20px; border-bottom: 1.5px solid var(--ink); position: relative; }
+  .chapter::before { content: ""; display: block; border-top: 1.5px solid var(--ink); width: 100%; padding-bottom: 22px; }
+  .chapter-eyebrow { font-family: "IBM Plex Sans"; font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+  .chapter-numeral { font-family: "Playfair Display"; font-weight: 800; font-style: italic; font-size: clamp(36px, 8vw, 58px); color: var(--blue); line-height: 1; letter-spacing: -0.01em; }
+  .chapter-title { font-family: "Playfair Display"; font-weight: 700; font-size: clamp(26px, 6vw, 42px); color: var(--ink); margin: 6px 0 0; line-height: 1.05; letter-spacing: -0.015em; }
+  .chapter-title .it { font-style: italic; font-weight: 500; }
+  .sec-lede { font-family: "Newsreader"; font-size: clamp(16px, 3.5vw, 19px); color: var(--ink-2); line-height: 1.6; max-width: 62ch; margin: 0 auto 40px; text-align: center; font-style: italic; }
+
+  /* Drop cap */
+  .drop > p:first-of-type::first-letter {
+    font-family: "Playfair Display"; font-weight: 800; font-size: 4.2em; line-height: 0.85;
+    float: left; padding: 6px 10px 0 0; color: var(--blue);
+  }
+
+  h3 { font-family: "Playfair Display"; font-weight: 700; font-size: clamp(20px, 4.5vw, 26px); margin: 44px 0 12px; color: var(--ink); letter-spacing: -0.01em; line-height: 1.15; }
+  h3 .it { font-style: italic; font-weight: 500; }
+  h3 .small-tag { font-family: "IBM Plex Sans"; font-size: 11px; font-weight: 500; color: var(--ink-3); letter-spacing: 0.18em; text-transform: uppercase; margin-left: 10px; }
+  h4 { font-family: "IBM Plex Sans"; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin: 28px 0 12px; }
+  p { line-height: 1.65; color: var(--ink-2); margin: 0 0 16px; }
+  p strong { color: var(--ink); }
+  em { color: var(--ink-2); }
+
+  /* Cards & boxes */
+  .grid { display: grid; gap: 12px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; } .grid-2 { grid-template-columns: 1fr; } }
+
+  /* Stat tile */
+  .stat { background: var(--paper-2); border-top: 1px solid var(--ink); padding: 14px 16px; }
+  .stat-label { font-family: "IBM Plex Sans"; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+  .stat-value { font-family: "Playfair Display"; font-weight: 700; font-size: 24px; color: var(--ink); line-height: 1; letter-spacing: -0.01em; }
+  .stat-value.mono { font-family: "IBM Plex Mono"; font-weight: 600; font-size: 18px; }
+  .stat-note { font-size: 12px; color: var(--ink-3); margin-top: 6px; font-family: "Newsreader"; font-style: italic; }
+
+  /* Marginal note / callout */
+  .callout {
+    background: var(--paper); padding: 14px 18px 14px 22px; margin: 22px 0; font-size: 15px;
+    color: var(--ink-2); line-height: 1.55; border-left: 4px double var(--blue); position: relative;
+  }
+  .callout.warn { border-left-color: var(--red); }
+  .callout.danger { border-left-color: var(--red); background: #f3e3df; }
+  .callout-tag { font-family: "IBM Plex Sans"; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; display: block; font-weight: 600; }
+  .callout.warn .callout-tag { color: var(--red); }
+  .callout.danger .callout-tag { color: var(--red); }
+
+  /* Procedure */
+  .proc { background: var(--paper); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin: 16px 0 28px; }
+  .proc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 4px; cursor: pointer; user-select: none; flex-wrap: wrap; }
+  .proc-head:hover .proc-name { color: var(--blue); }
+  .proc-title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; min-width: 0; }
+  .proc-tag { font-family: "IBM Plex Mono"; font-size: 11px; padding: 3px 8px; background: var(--ink); color: var(--paper); letter-spacing: 0.08em; flex-shrink: 0; font-weight: 600; }
+  .proc-name { font-family: "Playfair Display"; font-weight: 700; font-size: clamp(18px, 4.2vw, 22px); letter-spacing: -0.01em; color: var(--ink); }
+  .proc-meta { display: flex; gap: 18px; font-family: "IBM Plex Sans"; font-size: 11px; color: var(--ink-3); align-items: center; flex-wrap: wrap; letter-spacing: 0.04em; text-transform: uppercase; }
+  .proc-meta strong { color: var(--ink); font-weight: 600; }
+  .proc-chev { width: 22px; height: 22px; display: grid; place-items: center; transition: transform 200ms ease; color: var(--blue); font-family: "Playfair Display"; font-weight: 800; }
+  .proc.open .proc-chev { transform: rotate(90deg); }
+  .proc-body { padding: 8px 0 22px; display: none; }
+  .proc.open .proc-body { display: block; border-top: 1px dashed var(--rule); }
+  @media (max-width: 540px) {
+    .proc-meta span:not(.proc-chev) { display: none; }
+  }
+
+  .step-bar { display: flex; align-items: center; gap: 14px; margin: 16px 0 18px; padding: 10px 14px; background: var(--paper-2); border: 1px solid var(--rule); flex-wrap: wrap; }
+  .step-bar-progress { flex: 1; height: 4px; min-width: 120px; background: var(--rule); position: relative; overflow: hidden; }
+  .step-bar-progress::after { content: ""; position: absolute; inset: 0; background: var(--blue); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform 250ms ease; }
+  .step-bar-text { font-family: "IBM Plex Mono"; font-size: 11px; color: var(--ink-3); letter-spacing: 0.04em; }
+  .step-bar button { font-family: "IBM Plex Sans"; font-size: 11px; padding: 5px 12px; background: transparent; border: 1px solid var(--ink); color: var(--ink); cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+  .step-bar button:hover { background: var(--blue); color: var(--paper); border-color: var(--blue); }
+
+  .step { display: grid; grid-template-columns: 32px 1fr; gap: 14px; padding: 14px 0; border-top: 1px dotted var(--rule); }
+  .step:first-of-type { border-top: 0; padding-top: 4px; }
+  .step-check {
+    width: 22px; height: 22px; border: 1.5px solid var(--ink-3); background: var(--paper); cursor: pointer;
+    display: grid; place-items: center; padding: 0; transition: all 120ms ease; margin-top: 4px; border-radius: 50%;
+  }
+  .step-check:hover { border-color: var(--blue); }
+  .step-check.done { background: var(--blue); border-color: var(--blue); }
+  .step-check.done::after { content: "✓"; color: var(--paper); font-size: 13px; line-height: 1; font-weight: 700; }
+  .step-body .step-num { font-family: "Playfair Display"; font-weight: 700; font-style: italic; font-size: 17px; color: var(--blue); margin-right: 10px; }
+  .step-body .step-text { font-size: 16px; line-height: 1.6; color: var(--ink); }
+  .step.done .step-body .step-text { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--ink-3); }
+  .step-tip {
+    font-family: "Newsreader"; font-style: italic; font-size: 14.5px; color: var(--ink-2); margin-top: 8px; line-height: 1.55;
+    padding-left: 14px; border-left: 2px solid var(--ink-soft);
+  }
+  .step-tip::before { content: "Note — "; font-family: "IBM Plex Sans"; font-style: normal; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; margin-right: 4px; }
+
+  /* Parts pills */
+  .parts-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 18px; }
+  .part-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--paper-2); border: 1px solid var(--rule); font-size: 12px; }
+  .part-pill .mono { font-size: 11px; color: var(--ink); }
+  .part-pill .label { color: var(--ink-3); font-family: "IBM Plex Sans"; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 15px; font-family: "Newsreader"; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px dotted var(--rule); vertical-align: top; color: var(--ink); }
+  th { font-family: "IBM Plex Sans"; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; background: transparent; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+  td.mono, th.mono { font-family: "IBM Plex Mono"; font-size: 13px; }
+  tr:hover td { background: var(--paper-2); }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  @media (max-width: 540px) {
+    .table-scroll { margin: 0 -22px; padding: 0 22px; }
+    .table-scroll table { min-width: 480px; }
+  }
+
+  /* Spec block */
+  .specblock { display: grid; grid-template-columns: 200px 1fr; gap: 0; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+  .specblock > div { padding: 11px 16px; border-bottom: 1px dotted var(--rule); }
+  .specblock > div:nth-last-child(-n+2) { border-bottom: none; }
+  .specblock .k { font-family: "IBM Plex Sans"; font-size: 11px; color: var(--ink-3); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; }
+  .specblock .v { font-family: "Newsreader"; font-size: 16px; color: var(--ink); }
+  @media (max-width: 540px) {
+    .specblock { grid-template-columns: 1fr; }
+    .specblock .k { border-bottom: none; padding-bottom: 4px; }
+    .specblock .v { padding-top: 0; padding-bottom: 12px; }
+  }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 36px; margin: 16px 0 28px; }
+  .timeline::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 1px; background: var(--ink); }
+  .tl-row { position: relative; padding: 16px 0 16px 14px; display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: start; border-bottom: 1px dotted var(--rule); }
+  .tl-row:last-child { border-bottom: 0; }
+  .tl-row::before {
+    content: ""; position: absolute; left: -36px; top: 22px; width: 14px; height: 14px;
+    background: var(--paper); border: 1.5px solid var(--ink); border-radius: 50%;
+  }
+  .tl-row.major::before { background: var(--blue); border-color: var(--blue); }
+  .tl-hours { font-family: "Playfair Display"; font-weight: 700; font-style: italic; font-size: 18px; color: var(--ink); line-height: 1.1; }
+  .tl-hours small { display: block; font-family: "IBM Plex Sans"; font-size: 10px; color: var(--ink-3); font-style: normal; font-weight: 400; letter-spacing: 0.1em; margin-top: 4px; text-transform: uppercase; }
+  .tl-tasks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tl-task { background: var(--paper); border: 1px solid var(--rule); padding: 5px 11px; font-size: 13px; color: var(--ink-2); font-family: "Newsreader"; cursor: pointer; transition: all 120ms ease; }
+  .tl-task:hover { background: var(--paper-2); border-color: var(--ink); transform: translateY(-1px); }
+  .tl-task.replace { background: var(--blue); color: var(--paper); border-color: var(--blue); font-weight: 500; }
+  .tl-task.replace:hover { background: var(--blue-2); }
+  @media (max-width: 540px) {
+    .tl-row { grid-template-columns: 1fr; gap: 8px; padding: 12px 0; }
+  }
+
+  /* Search */
+  .toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; flex-wrap: wrap; }
+  .search-input {
+    flex: 1; min-width: 100%; padding: 12px 14px; background: var(--paper-2); border: 1px solid var(--rule);
+    font-family: "Newsreader"; font-size: 16px; color: var(--ink); min-height: 44px;
+  }
+  .search-input:focus { outline: none; border-color: var(--blue); background: var(--paper); }
+  .search-input::placeholder { color: var(--ink-3); font-style: italic; }
+  @media (min-width: 540px) { .search-input { min-width: 220px; font-size: 15px; } }
+  .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { padding: 8px 14px; background: var(--paper-2); border: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); cursor: pointer; font-family: "Newsreader"; min-height: 36px; }
+  .chip:hover { background: var(--paper); border-color: var(--ink); }
+  .chip.on { background: var(--blue); color: var(--paper); border-color: var(--blue); font-weight: 500; }
+
+  /* Mobile parts cards */
+  .parts-cards { display: none; }
+  @media (max-width: 720px) {
+    .parts-table-wrap { display: none; }
+    .parts-cards { display: flex; flex-direction: column; gap: 12px; }
+    .pcard { background: var(--paper); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 14px 0; }
+    .pcard-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .pcard-name { font-family: "Playfair Display"; font-weight: 700; font-size: 17px; line-height: 1.25; color: var(--ink); }
+    .pcard-cat { font-family: "IBM Plex Sans"; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; padding-top: 3px; }
+    .pcard-row { display: grid; grid-template-columns: 70px 1fr; gap: 8px; padding: 6px 0; border-top: 1px dotted var(--rule); font-size: 14px; }
+    .pcard-row .k { font-family: "IBM Plex Sans"; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); padding-top: 3px; }
+    .pcard-row .v { color: var(--ink); word-break: break-word; }
+    .pcard-alts { display: flex; flex-wrap: wrap; gap: 4px; }
+    .pcard-alt { font-family: "IBM Plex Mono"; font-size: 11px; padding: 2px 6px; background: var(--paper-2); border: 1px solid var(--rule); }
+    .pcard-notes { font-size: 13px; color: var(--ink-3); margin-top: 4px; font-style: italic; line-height: 1.45; }
+  }
+
+  /* Log */
+  .log-grid { display: grid; grid-template-columns: 130px 90px 1fr auto; gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 600px) {
+    .log-grid { grid-template-columns: 1fr 1fr; }
+    .log-grid .work { grid-column: 1 / -1; }
+    .log-grid .add { grid-column: 1 / -1; min-height: 44px; }
+  }
+
+  /* Details element */
+  details { background: var(--paper); border-top: 1px solid var(--ink); padding: 14px 18px; }
+  details + details { border-top: 1px dotted var(--rule); }
+  details summary { cursor: pointer; font-family: "Playfair Display"; font-weight: 600; font-size: 17px; color: var(--ink); list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::before { content: "+"; display: inline-block; margin-right: 12px; transition: transform 180ms ease; color: var(--blue); font-weight: 800; font-size: 18px; line-height: 0; }
+  details[open] summary::before { content: "−"; }
+
+  /* Section anchor */
+  section[data-section] { scroll-margin-top: 20px; }
+
+  /* Print */
+  @media print {
+    .rail, .scrim, .topbar, .tweaks-floating { display: none !important; }
+    .app { display: block; }
+    .doc { max-width: 100%; padding: 0; }
+    .proc-body { display: block !important; }
+  }
+
+  button { font-family: inherit; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" data-presets="react">
+/* ===== tweaks-panel.jsx ===== */
+
+// tweaks-panel.jsx
+// Reusable Tweaks shell + form-control helpers.
+//
+// Owns the host protocol (listens for __activate_edit_mode / __deactivate_edit_mode,
+// posts __edit_mode_available / __edit_mode_set_keys / __edit_mode_dismissed) so
+// individual prototypes don't re-roll it. Ships a consistent set of controls so you
+// don't hand-draw <input type="range">, segmented radios, steppers, etc.
+//
+// Usage (in an HTML file that loads React + Babel):
+//
+//   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+//     "primaryColor": "#D97757",
+//     "palette": ["#D97757", "#29261b", "#f6f4ef"],
+//     "fontSize": 16,
+//     "density": "regular",
+//     "dark": false
+//   }/*EDITMODE-END*/;
+//
+//   function App() {
+//     const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+//     return (
+//       <div style={{ fontSize: t.fontSize, color: t.primaryColor }}>
+//         Hello
+//         <TweaksPanel>
+//           <TweakSection label="Typography" />
+//           <TweakSlider label="Font size" value={t.fontSize} min={10} max={32} unit="px"
+//                        onChange={(v) => setTweak('fontSize', v)} />
+//           <TweakRadio  label="Density" value={t.density}
+//                        options={['compact', 'regular', 'comfy']}
+//                        onChange={(v) => setTweak('density', v)} />
+//           <TweakSection label="Theme" />
+//           <TweakColor  label="Primary" value={t.primaryColor}
+//                        options={['#D97757', '#2A6FDB', '#1F8A5B', '#7A5AE0']}
+//                        onChange={(v) => setTweak('primaryColor', v)} />
+//           <TweakColor  label="Palette" value={t.palette}
+//                        options={[['#D97757', '#29261b', '#f6f4ef'],
+//                                  ['#475569', '#0f172a', '#f1f5f9']]}
+//                        onChange={(v) => setTweak('palette', v)} />
+//           <TweakToggle label="Dark mode" value={t.dark}
+//                        onChange={(v) => setTweak('dark', v)} />
+//         </TweaksPanel>
+//       </div>
+//     );
+//   }
+//
+// ─────────────────────────────────────────────────────────────────────────────
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+    transform:scale(var(--dc-inv-zoom,1));transform-origin:bottom right;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-body::-webkit-scrollbar{width:8px}
+  .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+  .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+    border:2px solid transparent;background-clip:content-box}
+  .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+    border:2px solid transparent;background-clip:content-box}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+    color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+
+  .twk-field{appearance:none;box-sizing:border-box;width:100%;min-width:0;height:26px;padding:0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;
+    background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  select.twk-field{padding-right:22px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='rgba(0,0,0,.5)' d='M0 0h10L5 6z'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center}
+
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+    border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+
+  .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+    background:rgba(0,0,0,.06);user-select:none}
+  .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+    background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+  .twk-seg.dragging .twk-seg-thumb{transition:none}
+  .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+    background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+    border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+    overflow-wrap:anywhere}
+
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+
+  .twk-num{display:flex;align-items:center;box-sizing:border-box;min-width:0;height:26px;padding:0 0 0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6)}
+  .twk-num-lbl{font-weight:500;color:rgba(41,38,27,.6);cursor:ew-resize;
+    user-select:none;padding-right:8px}
+  .twk-num input{flex:1;min-width:0;height:100%;border:0;background:transparent;
+    font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0 8px 0 0;
+    outline:none;color:inherit;-moz-appearance:textfield}
+  .twk-num input::-webkit-inner-spin-button,.twk-num input::-webkit-outer-spin-button{
+    -webkit-appearance:none;margin:0}
+  .twk-num-unit{padding-right:8px;color:rgba(41,38,27,.45)}
+
+  .twk-btn{appearance:none;height:26px;padding:0 12px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.78);color:#fff;font:inherit;font-weight:500;cursor:default}
+  .twk-btn:hover{background:rgba(0,0,0,.88)}
+  .twk-btn.secondary{background:rgba(0,0,0,.06);color:inherit}
+  .twk-btn.secondary:hover{background:rgba(0,0,0,.1)}
+
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;
+    background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+  .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+
+  .twk-chips{display:flex;gap:6px}
+  .twk-chip{position:relative;appearance:none;flex:1;min-width:0;height:46px;
+    padding:0;border:0;border-radius:6px;overflow:hidden;cursor:default;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.06);
+    transition:transform .12s cubic-bezier(.3,.7,.4,1),box-shadow .12s}
+  .twk-chip:hover{transform:translateY(-1px);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.12)}
+  .twk-chip[data-on="1"]{box-shadow:0 0 0 1.5px rgba(0,0,0,.85),
+    0 2px 6px rgba(0,0,0,.15)}
+  .twk-chip>span{position:absolute;top:0;bottom:0;right:0;width:34%;
+    display:flex;flex-direction:column;box-shadow:-1px 0 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i{flex:1;box-shadow:0 -1px 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i:first-child{box-shadow:none}
+  .twk-chip svg{position:absolute;top:6px;left:6px;width:13px;height:13px;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+`;
+
+// ── useTweaks ───────────────────────────────────────────────────────────────
+// Single source of truth for tweak values. setTweak persists via the host
+// (__edit_mode_set_keys → host rewrites the EDITMODE block on disk).
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  // Accepts either setTweak('key', value) or setTweak({ key: value, ... }) so a
+  // useState-style call doesn't write a "[object Object]" key into the persisted
+  // JSON block.
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+    // Same-window signal so in-page listeners (deck-stage rail thumbnails)
+    // can react — the parent message only reaches the host, not peers.
+    window.dispatchEvent(new CustomEvent('tweakchange', { detail: edits }));
+  }, []);
+  return [values, setTweak];
+}
+
+// ── TweaksPanel ─────────────────────────────────────────────────────────────
+// Floating shell. Registers the protocol listener BEFORE announcing
+// availability — if the announce ran first, the host's activate could land
+// before our handler exists and the toolbar toggle would silently no-op.
+// The close button posts __edit_mode_dismissed so the host's toolbar toggle
+// flips off in lockstep; the host echoes __deactivate_edit_mode back which
+// is what actually hides the panel.
+function TweaksPanel({ title = 'Tweaks', noDeckControls = false, children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  // Auto-inject a rail toggle when a <deck-stage> is on the page. The
+  // toggle drives the deck's per-viewer _railVisible via window message;
+  // state is mirrored from the same localStorage key the deck reads so
+  // the control reflects reality across reloads. The mechanism is the
+  // message — authors who want custom placement can post it directly
+  // and pass noDeckControls to suppress this one.
+  const hasDeckStage = React.useMemo(
+    () => typeof document !== 'undefined' && !!document.querySelector('deck-stage'),
+    [],
+  );
+  // deck-stage enables its rail in connectedCallback, but this panel can
+  // mount before that element has upgraded. The initial read catches the
+  // common case; the listener covers mounting first. (Older deck-stage.js
+  // copies still wait for the host's __omelette_rail_enabled postMessage —
+  // same listener handles those.)
+  const [railEnabled, setRailEnabled] = React.useState(
+    () => hasDeckStage && !!document.querySelector('deck-stage')?._railEnabled,
+  );
+  React.useEffect(() => {
+    if (!hasDeckStage || railEnabled) return undefined;
+    const onMsg = (e) => {
+      if (e.data && e.data.type === '__omelette_rail_enabled') setRailEnabled(true);
+    };
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, [hasDeckStage, railEnabled]);
+  const [railVisible, setRailVisible] = React.useState(() => {
+    try { return localStorage.getItem('deck-stage.railVisible') !== '0'; } catch (e) { return true; }
+  });
+  const toggleRail = (on) => {
+    setRailVisible(on);
+    window.postMessage({ type: '__deck_rail_visible', on }, '*');
+  };
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', clampToViewport);
+      return () => window.removeEventListener('resize', clampToViewport);
+    }
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy),
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel" data-noncommentable=""
+           style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" aria-label="Close tweaks"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">
+          {children}
+          {hasDeckStage && railEnabled && !noDeckControls && (
+            <TweakSection label="Deck">
+              <TweakToggle label="Thumbnail rail" value={railVisible} onChange={toggleRail} />
+            </TweakSection>
+          )}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+
+function TweakSection({ label, children }) {
+  return (
+    <>
+      <div className="twk-sect">{label}</div>
+      {children}
+    </>
+  );
+}
+
+function TweakRow({ label, value, children, inline = false }) {
+  return (
+    <div className={inline ? 'twk-row twk-row-h' : 'twk-row'}>
+      <div className="twk-lbl">
+        <span>{label}</span>
+        {value != null && <span className="twk-val">{value}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+
+function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
+  return (
+    <TweakRow label={label} value={`${value}${unit}`}>
+      <input type="range" className="twk-slider" min={min} max={max} step={step}
+             value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </TweakRow>
+  );
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value}
+              onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function TweakRadio({ label, value, options, onChange }) {
+  const trackRef = React.useRef(null);
+  const [dragging, setDragging] = React.useState(false);
+  // The active value is read by pointer-move handlers attached for the lifetime
+  // of a drag — ref it so a stale closure doesn't fire onChange for every move.
+  const valueRef = React.useRef(value);
+  valueRef.current = value;
+
+  // Segments wrap mid-word once per-segment width runs out. The track is
+  // ~248px (280 panel − 28 body pad − 4 seg pad), each button loses 12px
+  // to its own padding, and 11.5px system-ui averages ~6.3px/char — so 2
+  // options fit ~16 chars each, 3 fit ~10. Past that (or >3 options), fall
+  // back to a dropdown rather than wrap.
+  const labelLen = (o) => String(typeof o === 'object' ? o.label : o).length;
+  const maxLen = options.reduce((m, o) => Math.max(m, labelLen(o)), 0);
+  const fitsAsSegments = maxLen <= ({ 2: 16, 3: 10 }[options.length] ?? 0);
+  if (!fitsAsSegments) {
+    // <select> emits strings — map back to the original option value so the
+    // fallback stays type-preserving (numbers, booleans) like the segment path.
+    const resolve = (s) => {
+      const m = options.find((o) => String(typeof o === 'object' ? o.value : o) === s);
+      return m === undefined ? s : typeof m === 'object' ? m.value : m;
+    };
+    return <TweakSelect label={label} value={value} options={options}
+                        onChange={(s) => onChange(resolve(s))} />;
+  }
+  const opts = options.map((o) => (typeof o === 'object' ? o : { value: o, label: o }));
+  const idx = Math.max(0, opts.findIndex((o) => o.value === value));
+  const n = opts.length;
+
+  const segAt = (clientX) => {
+    const r = trackRef.current.getBoundingClientRect();
+    const inner = r.width - 4;
+    const i = Math.floor(((clientX - r.left - 2) / inner) * n);
+    return opts[Math.max(0, Math.min(n - 1, i))].value;
+  };
+
+  const onPointerDown = (e) => {
+    setDragging(true);
+    const v0 = segAt(e.clientX);
+    if (v0 !== valueRef.current) onChange(v0);
+    const move = (ev) => {
+      if (!trackRef.current) return;
+      const v = segAt(ev.clientX);
+      if (v !== valueRef.current) onChange(v);
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  return (
+    <TweakRow label={label}>
+      <div ref={trackRef} role="radiogroup" onPointerDown={onPointerDown}
+           className={dragging ? 'twk-seg dragging' : 'twk-seg'}>
+        <div className="twk-seg-thumb"
+             style={{ left: `calc(2px + ${idx} * (100% - 4px) / ${n})`,
+                      width: `calc((100% - 4px) / ${n})` }} />
+        {opts.map((o) => (
+          <button key={o.value} type="button" role="radio" aria-checked={o.value === value}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakSelect({ label, value, options, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <select className="twk-field" value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => {
+          const v = typeof o === 'object' ? o.value : o;
+          const l = typeof o === 'object' ? o.label : o;
+          return <option key={v} value={v}>{l}</option>;
+        })}
+      </select>
+    </TweakRow>
+  );
+}
+
+function TweakText({ label, value, placeholder, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <input className="twk-field" type="text" value={value} placeholder={placeholder}
+             onChange={(e) => onChange(e.target.value)} />
+    </TweakRow>
+  );
+}
+
+function TweakNumber({ label, value, min, max, step = 1, unit = '', onChange }) {
+  const clamp = (n) => {
+    if (min != null && n < min) return min;
+    if (max != null && n > max) return max;
+    return n;
+  };
+  const startRef = React.useRef({ x: 0, val: 0 });
+  const onScrubStart = (e) => {
+    e.preventDefault();
+    startRef.current = { x: e.clientX, val: value };
+    const decimals = (String(step).split('.')[1] || '').length;
+    const move = (ev) => {
+      const dx = ev.clientX - startRef.current.x;
+      const raw = startRef.current.val + dx * step;
+      const snapped = Math.round(raw / step) * step;
+      onChange(clamp(Number(snapped.toFixed(decimals))));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return (
+    <div className="twk-num">
+      <span className="twk-num-lbl" onPointerDown={onScrubStart}>{label}</span>
+      <input type="number" value={value} min={min} max={max} step={step}
+             onChange={(e) => onChange(clamp(Number(e.target.value)))} />
+      {unit && <span className="twk-num-unit">{unit}</span>}
+    </div>
+  );
+}
+
+// Relative-luminance contrast pick — checkmarks drawn over a swatch need to
+// read on both #111 and #fafafa without per-option configuration. Hex input
+// only (#rgb / #rrggbb); named or rgb()/hsl() colors fall through to "light".
+function __twkIsLight(hex) {
+  const h = String(hex).replace('#', '');
+  const x = h.length === 3 ? h.replace(/./g, (c) => c + c) : h.padEnd(6, '0');
+  const n = parseInt(x.slice(0, 6), 16);
+  if (Number.isNaN(n)) return true;
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return r * 299 + g * 587 + b * 114 > 148000;
+}
+
+const __TwkCheck = ({ light }) => (
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <path d="M3 7.2 5.8 10 11 4.2" fill="none" strokeWidth="2.2"
+          strokeLinecap="round" strokeLinejoin="round"
+          stroke={light ? 'rgba(0,0,0,.78)' : '#fff'} />
+  </svg>
+);
+
+// TweakColor — curated color/palette picker. Each option is either a single
+// hex string or an array of 1-5 hex strings; the card adapts — a lone color
+// renders solid, a palette renders colors[0] as the hero (left ~2/3) with the
+// rest stacked in a sharp column on the right. onChange emits the
+// option in the shape it was passed (string stays string, array stays array).
+// Without options it falls back to the native color input for back-compat.
+function TweakColor({ label, value, options, onChange }) {
+  if (!options || !options.length) {
+    return (
+      <div className="twk-row twk-row-h">
+        <div className="twk-lbl"><span>{label}</span></div>
+        <input type="color" className="twk-swatch" value={value}
+               onChange={(e) => onChange(e.target.value)} />
+      </div>
+    );
+  }
+  // Native <input type=color> emits lowercase hex per the HTML spec, so
+  // compare case-insensitively. String() guards JSON.stringify(undefined),
+  // which returns the primitive undefined (no .toLowerCase).
+  const key = (o) => String(JSON.stringify(o)).toLowerCase();
+  const cur = key(value);
+  return (
+    <TweakRow label={label}>
+      <div className="twk-chips" role="radiogroup">
+        {options.map((o, i) => {
+          const colors = Array.isArray(o) ? o : [o];
+          const [hero, ...rest] = colors;
+          const sup = rest.slice(0, 4);
+          const on = key(o) === cur;
+          return (
+            <button key={i} type="button" className="twk-chip" role="radio"
+                    aria-checked={on} data-on={on ? '1' : '0'}
+                    aria-label={colors.join(', ')} title={colors.join(' · ')}
+                    style={{ background: hero }}
+                    onClick={() => onChange(o)}>
+              {sup.length > 0 && (
+                <span>
+                  {sup.map((c, j) => <i key={j} style={{ background: c }} />)}
+                </span>
+              )}
+              {on && <__TwkCheck light={__twkIsLight(hero)} />}
+            </button>
+          );
+        })}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakButton({ label, onClick, secondary = false }) {
+  return (
+    <button type="button" className={secondary ? 'twk-btn secondary' : 'twk-btn'}
+            onClick={onClick}>{label}</button>
+  );
+}
+
+Object.assign(window, {
+  useTweaks, TweaksPanel, TweakSection, TweakRow,
+  TweakSlider, TweakToggle, TweakRadio, TweakSelect,
+  TweakText, TweakNumber, TweakColor, TweakButton,
+});
+
+</script>
+<script type="text/babel" data-presets="react">
+/* ===== ford-content.jsx ===== */
+// ford-content.jsx — Ford 4600 data + section components
+// Ford ag part numbers below are the commonly-cited references for the 4600
+// (Basildon-built, 1975–1981, 201 cu in 3-cyl diesel). Cross-reference against
+// the dataplate before ordering — Ford had many running changes.
+
+const SPECS = {
+  model: "Ford 4600",
+  market: "UK & Europe — built at Basildon, Essex",
+  years: "1975 – 1981",
+  engine: "Ford BSD 333 — 201 cu in (3.3 L), 3-cyl IDI diesel",
+  displacement: "3,294 cc",
+  power: "52 hp gross / ≈ 46 hp at PTO @ 2200 rpm",
+  drive: "2WD standard (4WD optional)",
+  transmission: "8 fwd × 2 rev, partially synchromesh (Dual Power optional)",
+  steering: "Hydrostatic power steering (4600) / manual (4600SU)",
+  pto: "540 rpm — live; independent on later builds",
+  brakes: "Mechanical drum, rear wheels — independent L/R pedals",
+  weight: "≈ 2,500 kg",
+  fuel: "Diesel — red permitted for off-road UK ag use",
+};
+
+const CAPACITIES = [
+  { k: "Engine oil", v: "7.0 L", t: "with new filter; 6.3 L without" },
+  { k: "Transmission", v: "16 L", t: "separate from rear-axle sump" },
+  { k: "Rear axle / hydraulic", v: "36 L", t: "shared lift & rear-axle sump" },
+  { k: "Coolant", v: "12 L", t: "radiator + block" },
+  { k: "PS reservoir", v: "≈ 1.0 L", t: "where fitted" },
+  { k: "Fuel tank", v: "76 L", t: "≈ 17 imperial gallons" },
+];
+
+const FLUIDS = [
+  { k: "Engine oil", spec: "SAE 15W-40 · API CF / CF-4 or better", note: "Ford ESN-M2C159-C historic — any modern CF / CK-4 fleet oil meets it." },
+  { k: "Transmission", spec: "Ford ESN-M2C134-D / Hy-Tran equivalent UTTO", note: "Trans is SEPARATE from rear-axle. Use the correct dipstick." },
+  { k: "Rear axle / hydraulic", spec: "Ford M2C134-D · UTTO (Hy-Tran)", note: "Same fluid as trans but a separate sump." },
+  { k: "PS reservoir", spec: "Ford M2C134-D or M2C41-B ATF", note: "Some imports use Dexron II — check the cap." },
+  { k: "Coolant", spec: "OAT or IAT antifreeze, 50:50 with clean water", note: "Avoid mixing chemistries — flush first." },
+  { k: "Grease", spec: "NLGI #2 lithium EP", note: "Front wheel bearings packed with the same on overhaul." },
+  { k: "Fuel", spec: "EN 590 diesel (red permitted off-road)", note: "≤ 7 % biodiesel only — old rubber lines hate B100." },
+];
+
+// ---- Service schedule ----------------------------------------------------
+const SCHEDULE = [
+  { hours: "Daily / pre-use", major: false, tasks: [
+    { kind: "check", t: "Engine oil level", link: "daily" },
+    { kind: "check", t: "Coolant level", link: "daily" },
+    { kind: "check", t: "Hydraulic / trans levels", link: "daily" },
+    { kind: "check", t: "Tyre pressures", link: "daily" },
+    { kind: "check", t: "Lights, horn, controls", link: "daily" },
+    { kind: "check", t: "Walk-around for leaks", link: "daily" },
+  ]},
+  { hours: "Every 50 h", major: false, tasks: [
+    { kind: "check", t: "Grease all nipples", link: "grease" },
+    { kind: "check", t: "Battery electrolyte", link: "battery" },
+    { kind: "check", t: "Wheel nut torque", link: "wheels" },
+    { kind: "check", t: "PS reservoir (if fitted)", link: "steering" },
+  ]},
+  { hours: "First 50 h (run-in)", major: true, tasks: [
+    { kind: "replace", t: "Engine oil + filter", link: "engine-oil" },
+    { kind: "replace", t: "Transmission oil", link: "trans" },
+    { kind: "replace", t: "Rear-axle / hydraulic oil", link: "hyd" },
+    { kind: "check", t: "Valve clearances", link: "valves" },
+    { kind: "check", t: "Wheel nut torque", link: "wheels" },
+  ]},
+  { hours: "Every 100 h", major: false, tasks: [
+    { kind: "check", t: "Air filter — clean", link: "air-filter" },
+    { kind: "check", t: "Fan belt tension", link: "fan-belt" },
+    { kind: "check", t: "Clutch free-play", link: "clutch" },
+    { kind: "check", t: "Brake balance & free-play", link: "brakes" },
+  ]},
+  { hours: "Every 200 h", major: true, tasks: [
+    { kind: "replace", t: "Engine oil & filter", link: "engine-oil" },
+    { kind: "replace", t: "Fuel filter element", link: "fuel-filter" },
+    { kind: "check", t: "Cooling system", link: "cooling-insp" },
+    { kind: "check", t: "Fuel lines", link: "fuel-insp" },
+  ]},
+  { hours: "Every 600 h / annually", major: true, tasks: [
+    { kind: "replace", t: "Air filter element", link: "air-filter" },
+    { kind: "replace", t: "Hydraulic filter", link: "hyd" },
+    { kind: "check", t: "Valve clearances (cold)", link: "valves" },
+    { kind: "check", t: "Injector spray pattern", link: "injectors" },
+  ]},
+  { hours: "Every 1200 h", major: true, tasks: [
+    { kind: "replace", t: "Transmission oil", link: "trans" },
+    { kind: "replace", t: "Rear-axle / hydraulic oil", link: "hyd" },
+    { kind: "replace", t: "Trans suction strainer (clean)", link: "trans" },
+  ]},
+  { hours: "Every 2 yrs", major: true, tasks: [
+    { kind: "replace", t: "Coolant — drain & refill", link: "coolant" },
+    { kind: "replace", t: "Radiator hoses (inspect)", link: "cooling-insp" },
+    { kind: "replace", t: "Fuel lines (inspect)", link: "fuel-insp" },
+  ]},
+];
+
+// ---- UK Parts ------------------------------------------------------------
+const PARTS = [
+  { cat: "Filters", name: "Engine oil filter (spin-on)", yanmar: "D8NN-6714-AA", alts: ["Fram PH25", "Wix 51410", "NAPA 1410", "Donaldson P550425", "Baldwin B7165"], notes: "Spin-on; some early 4600s used a felt-cartridge type — check housing", price: "≈ £8–14", suppliers: "Agriline, Sparex, Hy-Capacity UK" },
+  { cat: "Filters", name: "Fuel filter element (single)", yanmar: "C7NN-9165-B", alts: ["Wix 33390", "Fleetguard FF105", "Baldwin BF7665", "Donaldson P550127"], notes: "CAV/Lucas-style cartridge in metal bowl. Renew the bowl seal at the same time.", price: "≈ £7–12", suppliers: "Agriline, Sparex, Diesel Bob" },
+  { cat: "Filters", name: "Fuel filter bowl seal kit", yanmar: "C5NN-9176-A", alts: ["Generic Lucas/CAV seal kit"], notes: "Includes the head O-ring + bowl seal", price: "≈ £3–5", suppliers: "Diesel Bob, Sparex" },
+  { cat: "Filters", name: "Air filter primary (paper)", yanmar: "D5NN-9601-A", alts: ["Donaldson P181039", "Wix 46446", "Fleetguard AF1969"], notes: "Dry-paper canister; late 4600. Early machines used oil-bath — different procedure.", price: "≈ £18–28", suppliers: "Agriline, Sparex" },
+  { cat: "Filters", name: "Air filter safety element", yanmar: "D5NN-9R500-A", alts: ["Donaldson P181064"], notes: "Inner secondary — renew every 3rd primary change", price: "≈ £14–22", suppliers: "Agriline" },
+  { cat: "Filters", name: "Hydraulic filter (lift system)", yanmar: "D8NN-B486-AA", alts: ["Wix 51481", "Donaldson P165203", "Hifi SH56202", "Baldwin BT287"], notes: "Spin-on, fitted on the RH side of the rear-axle housing", price: "≈ £12–22", suppliers: "Agriline, Sparex" },
+  { cat: "Filters", name: "Transmission suction strainer", yanmar: "D5NN-A726-A", alts: ["Pattern (cleanable mesh)"], notes: "Cleanable; replace gasket on refit", price: "≈ £18–32", suppliers: "Agriline, Sparex" },
+
+  { cat: "Lubricants", name: "Engine oil 15W-40 (5 L)", yanmar: "—", alts: ["Comma X-Flow MF 15W-40", "Morris Multi-Farm 15W-40", "Mobil Delvac MX 15W-40"], notes: "Two 5 L cans cover oil change with margin. API CF or better.", price: "≈ £22–32 / 5 L", suppliers: "Halfords, agri-merchants" },
+  { cat: "Lubricants", name: "UTTO Hy-Tran-type (20 L)", yanmar: "—", alts: ["Comma SUTO", "Morris Liquimatic Multi GP", "Mobilfluid 424", "Shell Donax TD"], notes: "Meets Ford M2C134-D. Plan a 50 L purchase for a full trans + hyd service.", price: "≈ £55–85 / 20 L", suppliers: "Morris, Comma, Carrs Billington" },
+  { cat: "Lubricants", name: "Power steering fluid (ATF Dexron-II / III, 1 L)", yanmar: "—", alts: ["Comma DX III", "Morris ATF Multi"], notes: "Where PS is fitted — check the cap for the correct spec.", price: "≈ £8–14 / 1 L", suppliers: "Halfords, factors" },
+  { cat: "Lubricants", name: "Antifreeze concentrate (5 L)", yanmar: "—", alts: ["Comma Xstream G48 (blue)", "Morris MAF Plus"], notes: "Mix 50:50 with clean water", price: "≈ £18–26 / 5 L", suppliers: "Halfords" },
+  { cat: "Lubricants", name: "Grease NLGI #2 lithium EP (400 g)", yanmar: "—", alts: ["Morris K48 EP2", "Comma Lithium EP2"], notes: "Standard cartridge size", price: "≈ £3–6", suppliers: "Toolstation, Screwfix" },
+
+  { cat: "Belts & Hoses", name: "Fan / alternator belt", yanmar: "C5NN-8620-D", alts: ["Gates 6310MC", "Optibelt AVX10×945"], notes: "Measure existing — early/late differ", price: "≈ £10–18", suppliers: "Agriline, Sparex" },
+  { cat: "Belts & Hoses", name: "Upper radiator hose", yanmar: "D2NN-8260-A", alts: ["Generic moulded for Ford 4-series"], notes: "Inspect at every coolant change", price: "≈ £18–32", suppliers: "Agriline" },
+  { cat: "Belts & Hoses", name: "Lower radiator hose", yanmar: "D2NN-8286-A", alts: ["Generic moulded for Ford 4-series"], notes: "", price: "≈ £18–32", suppliers: "Agriline" },
+
+  { cat: "Engine", name: "Head gasket set (BSD 333)", yanmar: "C5NN-6008-AE", alts: ["Reliance kit", "Aftermarket pattern"], notes: "Order by engine serial — variants exist", price: "≈ £80–140", suppliers: "Agriline, Hy-Capacity UK" },
+  { cat: "Engine", name: "Thermostat (82 °C)", yanmar: "C5NN-8575-A", alts: ["Generic 54 mm wax pellet"], notes: "", price: "≈ £14–24", suppliers: "Agriline, Sparex" },
+  { cat: "Engine", name: "Glow plug (×3) — early models only", yanmar: "C5NN-12A342-A", alts: ["NGK Y-103V", "Beru 12V"], notes: "Many 4600s used ether-start instead — confirm by inspection", price: "≈ £8–14 each", suppliers: "Sparex" },
+  { cat: "Engine", name: "Injector nozzle (×3)", yanmar: "D5NN-9F593-A", alts: ["Bosch DN0SD261", "CAV 5621900"], notes: "DN-type throttle pintle. Pop-test recommended on overhaul.", price: "≈ £22–35 each", suppliers: "Diesel Bob, Diesel specialist" },
+  { cat: "Engine", name: "Injection pump (CAV DPA, reman)", yanmar: "D8NN-9A543-AA", alts: ["Reman CAV DPA"], notes: "Common rebuild candidate at high hours", price: "≈ £350–650 reman", suppliers: "Diesel Bob, Lucas/CAV specialist" },
+
+  { cat: "Electrical", name: "Battery (Group 644 / 100 Ah)", yanmar: "—", alts: ["Numax CXV644", "Lucas LP644", "Yuasa 644"], notes: "≈ 100 Ah; check polarity and post position", price: "≈ £85–125", suppliers: "Tayna, Halfords" },
+  { cat: "Electrical", name: "Starter motor", yanmar: "C7NN-11001-B", alts: ["Reman Lucas-pattern"], notes: "12 V, inertia-drive on early — pre-engaged later", price: "≈ £120–220 reman", suppliers: "Agriline, Lucas specialist" },
+  { cat: "Electrical", name: "Alternator", yanmar: "D5NN-10300-D", alts: ["Reman 12 V, 35 A — Lucas A127 pattern often retro-fit"], notes: "Many converted from dynamo to A127 alternator", price: "≈ £85–160 reman", suppliers: "Agriline" },
+  { cat: "Electrical", name: "Headlamp bulb (H4)", yanmar: "—", alts: ["Osram H4 12 V 60/55 W"], notes: "Standard automotive", price: "≈ £4–8", suppliers: "Halfords" },
+
+  { cat: "Clutch & Brakes", name: "Clutch disc (single, 11\")", yanmar: "C5NN-7550-AC", alts: ["LUK 13-class single", "Sparex S.40690"], notes: "Dual-Power machines use a different clutch — verify before ordering", price: "≈ £85–140", suppliers: "Agriline, Sparex" },
+  { cat: "Clutch & Brakes", name: "Brake actuator shoe set (per side)", yanmar: "C5NN-2200-A", alts: ["Agri-pattern relining set"], notes: "Often only the lining is needed — drum can usually be machined", price: "≈ £45–80 each", suppliers: "Agriline" },
+
+  { cat: "Cab / Trim", name: "Seat cushion (universal)", yanmar: "—", alts: ["Sparex S.71653", "Granit pan seat"], notes: "OEM seats often perished; universal fits well", price: "≈ £45–95", suppliers: "Sparex, Malpas" },
+  { cat: "Cab / Trim", name: "Decal set — Ford 4600", yanmar: "—", alts: ["Vinyl repro decal set"], notes: "Repro vinyl, body colour-matched", price: "≈ £25–45", suppliers: "Vintage Tractor Spares, eBay UK" },
+];
+
+const PART_CATS = ["All", "Filters", "Lubricants", "Belts & Hoses", "Engine", "Electrical", "Clutch & Brakes", "Cab / Trim"];
+
+// ---- Filter procedures ---------------------------------------------------
+const PROC_ENGINE_OIL = {
+  id: "engine-oil",
+  tag: "F.I",
+  name: "Engine oil & filter",
+  interval: "Every 200 h or annually",
+  time: "≈ 40 min",
+  difficulty: "Easy",
+  tools: ["19 mm spanner", "Oil filter strap or 76 mm cup wrench", "Drain pan (8 L+)", "Funnel", "Clean rag"],
+  parts: [
+    { label: "Oil filter", code: "D8NN-6714-AA" },
+    { label: "Engine oil", code: "15W-40, 7.0 L" },
+    { label: "Drain plug washer", code: "Cu 18 mm" },
+  ],
+  steps: [
+    { t: "Run the engine to operating temperature for 5–10 minutes, then stop. Warm oil carries the contaminants out with it. Mind the hot exhaust manifold.", tip: "Park level, handbrake on, PTO disengaged, key out." },
+    { t: "Open the bonnet. Slacken the oil filler cap on the rocker cover and leave it loose — this prevents vacuum lock and speeds draining." },
+    { t: "Locate the sump drain plug — underside of the engine, slightly forward of centre. Position an 8-litre drain pan beneath it." },
+    { t: "Crack the 19 mm drain plug anti-clockwise. Step back as it loosens — old hot diesel oil drains fast. Finish by hand and let it run for at least 10 minutes.", tip: "Inspect the copper washer; replace if flattened, dished, or it weeps. The Ford BSD has a steel sump — torquing is forgiving but a damaged washer will weep." },
+    { t: "Refit the drain plug with its washer. Torque to 35 Nm." },
+    { t: "Locate the spin-on oil filter on the LEFT-HAND side of the block (looking at it from the seat). Position the pan beneath." },
+    { t: "Remove the filter anti-clockwise. Hand-tight first; cup wrench if it resists.", tip: "Some 1976 and earlier 4600s have a felt-cartridge oil filter inside a metal canister rather than spin-on — different procedure. Check what's actually fitted before ordering." },
+    { t: "Wipe the filter seat clean. Smear fresh oil onto the new filter's rubber seal. Pre-fill the filter if it can stand vertical before fitting — speeds first oil pressure." },
+    { t: "Spin the new filter on by hand until the gasket touches the seat, then ¾ turn further. Never use a wrench to install — destroys the gasket." },
+    { t: "Refill with fresh 15W-40 through the rocker filler. Pour slowly — the BSD takes 7.0 L with a new filter. Dip-check after 5 L is in." },
+    { t: "Refit the filler cap. Start the engine and idle for 30 seconds while watching the oil-pressure light — it should extinguish within 5 seconds.", tip: "Light won't go out? STOP immediately. Re-check level, filter seating, and that you pre-filled or have given oil time to find the pump." },
+    { t: "Stop the engine, wait 2 minutes, and re-check the dipstick. Top up to the upper mark if needed. Check around the filter and drain plug for leaks." },
+    { t: "Record hours in your service log. Mark the filter with date or hours in felt-tip so the next person knows when it went on." },
+  ],
+};
+
+const PROC_FUEL = {
+  id: "fuel-filter",
+  tag: "F.II",
+  name: "Fuel filter & bleed",
+  interval: "Every 200 h or annually",
+  time: "≈ 35 min including bleed",
+  difficulty: "Easy–medium",
+  tools: ["13 mm spanner", "11 mm spanner", "Drain bowl", "Clean diesel", "Lint-free rag"],
+  parts: [
+    { label: "Fuel filter", code: "C7NN-9165-B" },
+    { label: "Bowl seal kit", code: "C5NN-9176-A" },
+  ],
+  steps: [
+    { t: "Close the fuel tap on the underside of the tank — lever vertical = OFF. Place a drain bowl beneath the filter housing on the right side of the engine.", tip: "Skipping this empties 76 L of diesel onto the workshop floor." },
+    { t: "Note the orientation of the filter bowl before you begin — the CAV/Lucas head only goes back together one way." },
+    { t: "Slacken the centre retaining bolt at the top of the filter head with a 13 mm spanner. Support the bowl with your other hand as it comes free — it still holds diesel." },
+    { t: "Tip the bowl contents into the drain. Inspect for water (clear layer at the bottom) or black sediment — both point at tank contamination needing investigation." },
+    { t: "Lift out the old cartridge. Clean the inside of the bowl and the upper housing with a lint-free rag and a splash of clean diesel.", tip: "Never use compressed air on the head — it can damage the seat and force grit into the unfiltered side." },
+    { t: "Renew BOTH seals from the seal kit — the bowl-to-head seal and the small head O-ring. Lightly oil with diesel before seating." },
+    { t: "Drop the new cartridge into the bowl, sealing-end UP (per the Lucas/CAV convention). Offer the bowl up to the head and start the centre bolt by hand.", tip: "Cross-threading the alloy head is an expensive mistake. Hand-start, then snug, then ¼ turn." },
+    { t: "Open the tank tap. Diesel will now run by gravity to the filter." },
+    { t: "Bleed at the filter head: slacken the bleed screw on top of the head ½ turn (11 mm). Wait until clear fuel runs out without bubbles, then nip up." },
+    { t: "Bleed at the injection pump (CAV DPA): slacken the inlet union at the pump until clear fuel weeps out, then tighten.", tip: "DPA pumps are self-bleeding to a point — many 4600s start after just the filter-head bleed. Try a start before opening the pump union." },
+    { t: "Bleed at the injectors (only if it won't start after the above): slacken each injector pipe union at the injector by ½ turn, crank in 5-second bursts until fuel sprays, retighten." },
+    { t: "Start the engine. May run rough for 10–20 seconds while air clears, then settle. Check filter and all unions for leaks.", tip: "Two failed 10-second cranks = stop and re-bleed. Do not flatten the battery." },
+  ],
+};
+
+const PROC_AIR = {
+  id: "air-filter",
+  tag: "F.III",
+  name: "Air filter service",
+  interval: "Clean every 100 h · Replace every 600 h or annually",
+  time: "≈ 15 min",
+  difficulty: "Easy",
+  tools: ["Flat screwdriver / clip lever", "Clean rag", "Compressed air ≤ 30 psi (optional)"],
+  parts: [
+    { label: "Primary element", code: "D5NN-9601-A" },
+    { label: "Safety element", code: "D5NN-9R500-A" },
+  ],
+  steps: [
+    { t: "Locate the air filter canister — large black drum mounted vertically forward of the engine, with a rubber duct to the inlet manifold." },
+    { t: "Empty the rubber dust valve at the bottom of the canister by squeezing it. Any dust that falls out should be dry — wet or muddy dust means an air leak somewhere upstream and a search is in order." },
+    { t: "Release the wing-bolt or clip at the top of the canister and lift the cover clear." },
+    { t: "Slide the PRIMARY paper element out by its end-cap, keeping it horizontal so trapped dust does not fall into the outlet pipe.", tip: "Tap end-down GENTLY against your palm — never against a hard surface, which crushes the end-caps." },
+    { t: "Inspect the primary against a strong light. Pinholes, tears, oily patches, or collapsed pleats = replace. Compressed-air cleaning is worth one or two cycles only.", tip: "Blow from the INSIDE OUT, ≤ 30 psi, nozzle 150 mm away from the paper." },
+    { t: "Inspect the SAFETY (secondary, inner) element. If it's dusty on the OUTSIDE, the primary is leaking and the engine has been ingesting unfiltered air — change both. If it's clean, leave it for two more primary services." },
+    { t: "Wipe the inside of the canister and the cover with a damp rag. Inspect the outlet duct and clips going to the manifold — any split here will wreck a piston." },
+    { t: "Refit the safety element (if removed), then the primary, sealing end first. Confirm both seat squarely against their bores." },
+    { t: "Refit the cover with the dust valve pointing DOWN. Close the clip or do up the wing-bolt firmly." },
+    { t: "Start the engine. Listen at canister joints and duct clips for any suck or whistle — those indicate a leak past the filter." },
+  ],
+};
+
+const PROC_HYD = {
+  id: "hyd",
+  tag: "F.IV",
+  name: "Hydraulic filter & rear-axle oil",
+  interval: "Filter every 600 h · Oil every 1200 h",
+  time: "≈ 1 h",
+  difficulty: "Medium",
+  tools: ["Filter strap (76 mm)", "19 mm + 22 mm sockets", "Drain pan (40 L)", "Long flexible funnel"],
+  parts: [
+    { label: "Hydraulic filter", code: "D8NN-B486-AA" },
+    { label: "UTTO M2C134-D", code: "≈ 36 L for full change" },
+    { label: "Drain plug washers", code: "Cu, as required" },
+  ],
+  steps: [
+    { t: "Park level, transmission and hydraulics warm but not hot. Lower the 3-point linkage fully so its cylinders drain back to the sump. PTO off." },
+    { t: "Wipe the rear-axle dipstick / fill cap and the area around it before removing anything. Crud falling in is harder to get out than dirty oil." },
+    { t: "Locate the hydraulic filter — spin-on canister on the RH rear-axle housing, similar in shape to an engine oil filter. Position a small pan below it." },
+    { t: "Remove the filter anti-clockwise (strap wrench). Some oil will run — accept it.", tip: "Inspect the old filter when you cut it open — fine glittery dust = pump or pack wear; brassy chips = a bushing on its way out." },
+    { t: "Wipe the filter seat. Smear fresh UTTO on the new filter's rubber seal. Spin on by hand until gasket meets seat, then ¾ turn further." },
+    { t: "If you are also doing the oil (every 1200 h): place a 40 L drain pan beneath the rear-axle housing. Remove the two drain plugs (centre-rear and centre-front of axle housing, 19 mm). Allow at least 45 minutes for full drainage from the large sump." },
+    { t: "Note any metallic particles on the magnetic plugs. Light fuzz is normal; chunks or shiny flakes mean a closer look is overdue." },
+    { t: "Inspect drain plug washers — replace if questionable. Refit drain plugs and torque to 55 Nm." },
+    { t: "Refill via the dipstick port with UTTO M2C134-D. Capacity ≈ 36 L for a full change. Use a long flexible funnel — the port is awkward.", tip: "A 50 L purchase of UTTO covers the rear axle and a transmission oil change with margin." },
+    { t: "Start the engine at idle. Cycle the 3-point linkage up and down 5 times, and any remote spools. This circulates fluid through the cylinders and clears air pockets." },
+    { t: "Stop, wait 2 minutes, re-check the dipstick with linkage DOWN. Top up to the upper mark. Inspect the filter and drain plugs for leaks." },
+  ],
+};
+
+const PROC_TRANS = {
+  id: "trans",
+  tag: "F.V",
+  name: "Transmission oil & strainer",
+  interval: "First 50 h, then every 1200 h",
+  time: "≈ 1 h",
+  difficulty: "Medium",
+  tools: ["19 mm socket", "Drain pan (20 L)", "Long flexible funnel"],
+  parts: [
+    { label: "Trans strainer (clean)", code: "D5NN-A726-A" },
+    { label: "UTTO M2C134-D", code: "≈ 16 L" },
+    { label: "Strainer gasket", code: "OEM paper / RTV" },
+  ],
+  steps: [
+    { t: "The 4600 has SEPARATE sumps for the transmission (forward) and the rear axle / hydraulics (rear). Both take UTTO but they have their own dipsticks, drain plugs, and fill ports. Don't mix them up.", tip: "Trans dipstick is in front of the seat, under the floor plate. Rear-axle dipstick is behind the seat." },
+    { t: "Park level, trans warm. Wipe around the trans dipstick and fill port. Pull the dipstick and leave it out to vent." },
+    { t: "Locate the trans drain plug on the underside of the transmission housing. Position a 20 L pan beneath." },
+    { t: "Remove the drain plug and let it run 30 minutes. While draining, locate the strainer cover on the LH side of the transmission case (square cover, 4 bolts)." },
+    { t: "Remove the strainer cover with its gasket. Withdraw the cylindrical mesh strainer. Wash in clean diesel or paraffin and shake dry — NEVER blast compressed air directly on the mesh.", tip: "Torn or distorted mesh = renew." },
+    { t: "Scrape the old gasket off cover and case. Fit a new gasket (or a 3 mm bead of fuel-resistant RTV) and refit the strainer and cover. Torque to 22 Nm evenly." },
+    { t: "Inspect the drain plug washer. Refit drain plug, torque to 55 Nm." },
+    { t: "Refill via the trans fill port with UTTO M2C134-D — ≈ 16 L. Trust the trans dipstick over the pour count." },
+    { t: "Start the engine and shift through all gears at idle, including reverse. This circulates oil through the synchros and bearings." },
+    { t: "Stop, wait 2 minutes, re-check level. Top up to upper mark. Check the strainer cover and drain plug for leaks." },
+  ],
+};
+
+// ---- Lubrication & cooling -----------------------------------------------
+const GREASE_POINTS = [
+  { zone: "Front axle", points: [
+    "Front axle pivot pin (×1)", "King-pin upper (×2)", "King-pin lower (×2)", "Tie-rod ends (×2)",
+  ]},
+  { zone: "Steering", points: [
+    "Drag link end (×2)", "Steering box pitman arm (×1)",
+  ]},
+  { zone: "3-point linkage", points: [
+    "Lift-arm pivots (×2)", "Lower-link cross-shaft (×1)", "Top-link pin (×1)", "Lift-rod knuckles (×2)", "Stabilisers (×2)",
+  ]},
+  { zone: "Driveline (4WD only)", points: [
+    "Front prop UJ (×2)", "Front prop slip-yoke (×1)",
+  ]},
+  { zone: "Pedals & misc.", points: [
+    "Clutch pedal pivot (×1)", "Brake pedal pivots (×2)", "Handbrake quadrant (oil)",
+  ]},
+];
+
+const PROC_GREASE = {
+  id: "grease",
+  tag: "L.I",
+  name: "Greasing routine",
+  interval: "Every 50 h or after wet/muddy work",
+  time: "≈ 15 min",
+  difficulty: "Easy",
+  tools: ["Grease gun with fresh cartridge", "NLGI #2 lithium EP", "Clean rags"],
+  parts: [
+    { label: "Grease", code: "NLGI #2 EP" },
+  ],
+  steps: [
+    { t: "Park on level ground, handbrake on, PTO disengaged, key out. Load a fresh cartridge of NLGI #2 lithium EP into the gun." },
+    { t: "Front axle (7 nipples): axle pivot pin, king-pins upper × 2, king-pins lower × 2, tie-rod ends × 2. Wipe each clean before connecting.", tip: "Pumping past a dirty nipple injects grit straight into the bearing — worse than no service." },
+    { t: "Steering linkage (3 nipples): drag-link ends × 2, steering-box pitman arm." },
+    { t: "3-point linkage (7 nipples): lift-arm pivots × 2, lower-link cross-shaft, top-link pin, lift-rod knuckles × 2, stabilisers × 2. Easier with the linkage raised." },
+    { t: "If 4WD: front prop-shaft UJs × 2 and slip-yoke × 1. Slide under to reach — they sit on top of the prop." },
+    { t: "Pedal pivots (3 nipples + oil): clutch pedal pivot, brake pedal pivots × 2. A drop of oil on the handbrake quadrant keeps it free." },
+    { t: "Two to three strokes per nipple. Stop when old grease begins to weep from the seal — that's a full bearing." },
+    { t: "Wipe excess grease so it does not collect dirt. Note any nipple that refuses to take grease (stuck ball or solid bearing) for follow-up." },
+  ],
+};
+
+const PROC_COOLANT = {
+  id: "coolant",
+  tag: "L.II",
+  name: "Coolant — drain & refill",
+  interval: "Every 2 years",
+  time: "≈ 1 h",
+  difficulty: "Easy",
+  tools: ["13 mm spanner", "Drain pan (15 L)", "Funnel", "Hydrometer / refractometer (optional)"],
+  parts: [
+    { label: "Antifreeze", code: "6 L concentrate + 6 L water" },
+  ],
+  steps: [
+    { t: "Engine COLD. Open the radiator cap slowly — even cold systems can hold a little pressure." },
+    { t: "Open the radiator drain (tap or plug at lower LH side of radiator). Then open the engine block drain (brass plug on LH side of block, low down beneath the injection pump)." },
+    { t: "Catch the old coolant in a pan — toxic to pets and wildlife. Take to council recycling, not down the drain. The 4600's 12 L is significant." },
+    { t: "Flush with clean water through the filler until what runs out at the drains is clear. Allow 2–3 fills/flushes if heavily contaminated.", tip: "Rust scale or oil in the coolant = investigate before refilling. Combustion-gas in the cooling system points at a head gasket." },
+    { t: "Close both drains and refit sealing washers." },
+    { t: "Pre-mix antifreeze 50:50 with clean (ideally de-ionised) water in a clean jug. Pour slowly through the filler — squeeze the upper hose periodically to burp air pockets." },
+    { t: "Leave the cap OFF. Start the engine and run at fast idle until the thermostat opens (upper hose suddenly warms). Top up as the level drops." },
+    { t: "Stop the engine, let it cool, top up to the neck. Refit the cap." },
+    { t: "Recheck after the first heat cycle and again the next day. Watch the floor for leaks." },
+  ],
+};
+
+// ---- Adjustments ---------------------------------------------------------
+const PROC_VALVES = {
+  id: "valves",
+  tag: "A.I",
+  name: "Valve clearance — check / adjust",
+  interval: "First 50 h, then every 600 h",
+  time: "≈ 1.5 h",
+  difficulty: "Medium",
+  tools: ["10 mm + 15 mm spanners", "Feeler gauges (0.35 + 0.46 mm or 0.014\" + 0.018\")", "Flat screwdriver", "Torque wrench"],
+  parts: [
+    { label: "Rocker cover gasket", code: "as required" },
+  ],
+  steps: [
+    { t: "Engine STONE COLD — overnight is best. The Ford BSD 333 has two DIFFERENT clearances: intake 0.014 inch (0.35 mm) and exhaust 0.018 inch (0.46 mm), both COLD.", tip: "Don't use a single feeler size for both — the wider exhaust clearance is essential to allow for valve-stem expansion." },
+    { t: "Disconnect the breather pipe from the rocker cover. Remove the rocker cover nuts/bolts (10 mm) and lift the cover clear. Mind the cork or composite gasket — it can be reused if intact." },
+    { t: "Identify the timing marks on the crank pulley or the front cover viewing window. Rotate the crank clockwise (viewed from the front) using the fan belt." },
+    { t: "Set cylinder #1 to TDC compression: at TDC, BOTH #1 valves must be CLOSED (no rocker action). If both #1 rockers are crossing one another, turn another full revolution — you are 360° out.", tip: "On the 3-cyl BSD the firing order is 1-3-2 — valves rock on the cylinder firing opposite the one being adjusted." },
+    { t: "Slip the 0.014\" / 0.35 mm feeler between the rocker tip and the INTAKE valve stem on #1. Correct feel: light drag, no force." },
+    { t: "Adjust: loosen the 15 mm lock-nut, turn the adjuster screw with a flat blade to set drag, hold the screw with the screwdriver and torque the lock-nut to 22 Nm. Re-check after locking — it usually shifts a little." },
+    { t: "Repeat for #1 EXHAUST using the 0.018\" / 0.46 mm feeler." },
+    { t: "Rotate crank exactly 240° clockwise (one third of a turn). Set both #2 valves (intake then exhaust)." },
+    { t: "Rotate another 240°. Set both #3 valves." },
+    { t: "Wipe inside the rocker cover and the gasket land on the head. Fit the gasket dry. Torque cover bolts evenly to 14 Nm in a cross pattern — over-torquing distorts the cover and creates an oil leak." },
+    { t: "Reconnect the breather pipe. Start the engine. A faint regular tick at idle is normal; a loud clatter indicates one or more clearances are too wide." },
+    { t: "Run for 5 minutes and watch for oil seeping at the cover — wet means new gasket or retorque." },
+  ],
+};
+
+const PROC_FAN_BELT = {
+  id: "fan-belt",
+  tag: "A.II",
+  name: "Fan / alternator belt tension",
+  interval: "Every 100 h",
+  time: "≈ 10 min",
+  difficulty: "Easy",
+  tools: ["17 mm spanner (alternator pivot)", "13 mm spanner (adjuster)", "Wooden pry"],
+  parts: [],
+  steps: [
+    { t: "Engine cool, key out. Open the bonnet and identify the V-belt: crank pulley → water-pump / fan pulley → alternator pulley." },
+    { t: "Inspect the belt: cracks, glazing (shiny sides), fraying, or oil contamination = replace. Squeal on cold start = glazed or loose." },
+    { t: "Press the belt midway on the longest free run (between alternator and crank) with your thumb at moderate pressure. Deflection target: 12–15 mm.", tip: "Err slightly loose — a too-tight belt destroys water-pump and alternator bearings." },
+    { t: "Adjust: slacken the alternator PIVOT bolt at the bottom (17 mm) by half a turn. Slacken the lock-nut on the slotted adjuster arm (13 mm)." },
+    { t: "Lever the alternator outward GENTLY using a wooden bar against the cast lug — never against the alternator body. Hold the tension and re-tighten the adjuster lock-nut first." },
+    { t: "Re-tighten the pivot bolt to 45 Nm. Re-check deflection — it slackens slightly as the pivot locks." },
+    { t: "Start the engine, run for a minute, stop, and re-check. New belts stretch in the first 15 minutes; a follow-up tension is mandatory." },
+  ],
+};
+
+const PROC_CLUTCH = {
+  id: "clutch",
+  tag: "A.III",
+  name: "Clutch pedal free-play",
+  interval: "Every 100 h",
+  time: "≈ 15 min",
+  difficulty: "Easy",
+  tools: ["17 mm + 19 mm spanners", "Tape measure"],
+  parts: [],
+  steps: [
+    { t: "Park on level ground, engine OFF, handbrake on. Sit in the seat." },
+    { t: "Press the clutch pedal slowly by hand and feel for the point where resistance bites. Measure the free travel at the pedal pad from rest to bite." },
+    { t: "Spec: 25–40 mm free play at the pedal. Less = clutch held partly disengaged (premature wear, slip under load). More = clutch may not fully release (graunchy shifts, hard to find first).", tip: "If the tractor has Dual Power (clutch-less hi/lo overdrive), the secondary clutch is hydraulic — adjust only the primary mechanical clutch as below." },
+    { t: "Locate the clutch operating rod under the floor on the LH side of the bell-housing. Note the threaded yoke and the lock-nut." },
+    { t: "Slacken the 17 mm lock-nut. Turn the yoke: clockwise (shorter rod) to INCREASE free-play; anti-clockwise (longer rod) to DECREASE." },
+    { t: "Re-measure with the lock-nut snug. When 30 mm ±5 mm, tighten the lock-nut firmly while holding the yoke." },
+    { t: "Test on the move: shift through all gears at idle with the clutch fully depressed — no grinding. From rest, the clutch should bite within the lower half of pedal travel.", tip: "If the clutch slips under load even after correct free-play, the disc is at end of life." },
+  ],
+};
+
+const PROC_BRAKES = {
+  id: "brakes",
+  tag: "A.IV",
+  name: "Brake free-play & balance",
+  interval: "Every 100 h",
+  time: "≈ 25 min",
+  difficulty: "Easy",
+  tools: ["17 mm spanner", "Ruler"],
+  parts: [],
+  steps: [
+    { t: "The 4600 has independent LEFT and RIGHT rear-brake pedals — latched together for road use, separate for tight turns. Both must be equally adjusted or the tractor pulls under braking." },
+    { t: "Engine off, on level ground. Press each pedal in turn. Free travel before resistance: 25–40 mm at the pedal." },
+    { t: "Equality matters more than the exact figure. If left and right disagree by more than 10 mm the tractor will pull strongly under braking." },
+    { t: "To adjust each side: locate the brake rod from the pedal to the brake-band actuator arm on the rear-axle housing. Slacken the 17 mm lock-nut and turn the yoke.", tip: "Clockwise to take up slack; anti-clockwise to add free-play." },
+    { t: "Adjust the slacker side first to match the tighter side. Retighten the lock-nut." },
+    { t: "Test on level ground at walking pace: latch the pedals together and brake firmly. The tractor must stop straight. If it pulls, the side that pulls AWAY from is the tight side." },
+    { t: "Apply the handbrake. It should hold the tractor on a 1-in-5 slope with both pedals released. If not, take up the cable adjuster a turn at a time." },
+    { t: "If pedal free-play is correct but stopping power is poor, the linings are at end-of-life. Drum off and re-line." },
+  ],
+};
+
+const PROC_WHEELS = {
+  id: "wheels",
+  tag: "A.V",
+  name: "Wheel nut torque check",
+  interval: "Every 50 h · after every wheel removal",
+  time: "≈ 10 min",
+  difficulty: "Easy",
+  tools: ["Torque wrench (300 Nm capacity)", "24 mm + 30 mm sockets"],
+  parts: [],
+  steps: [
+    { t: "Park on level ground, handbrake on, chocks fore and aft of one wheel for safety." },
+    { t: "Front wheels: torque to 170 Nm in a star pattern (not sequentially around). Skip one to load the hub evenly." },
+    { t: "Rear wheels: torque to 270 Nm, same star pattern. The 4600's rear wheels are heavy — get a friend to help on refit." },
+    { t: "After fitting any wheel, drive 50–100 m, stop, and re-torque — nuts settle on the seat and lose tension." },
+    { t: "Inspect studs for thread damage or pulled cones; replace any suspect studs as a PAIR (drive-side and free-side) using the correct Ford-pattern part." },
+  ],
+};
+
+const PROC_STEERING = {
+  id: "steering",
+  tag: "A.VI",
+  name: "Power steering reservoir & free play",
+  interval: "Every 50 h (where PS is fitted)",
+  time: "≈ 10 min",
+  difficulty: "Easy",
+  tools: ["Clean rag"],
+  parts: [
+    { label: "ATF Dexron II/III", code: "≈ 1.0 L" },
+  ],
+  steps: [
+    { t: "4600 with power steering: locate the PS reservoir — small canister on top of the steering column or on the LH side of the engine, with a dipstick or sight tube." },
+    { t: "Engine off. Wipe the cap and surroundings before unscrewing. Pull the dipstick, wipe, reinsert, read." },
+    { t: "Level should be between MIN and MAX marks. Top up with ATF Dexron II or III as specified on the cap. Modern Dexron VI is acceptable for most.", tip: "Some 4600s use M2C134-D UTTO in the PS rather than ATF. CHECK the cap." },
+    { t: "Inspect the PS hoses (high-pressure metal lines and low-pressure rubber returns) for weeping at unions and crimps." },
+    { t: "Test the steering on level ground, engine running: wheels straight, slight free play at the steering wheel is normal (15–25 mm rim travel). Excessive play means a worn box, drag link, or tie-rod end — diagnose by getting under and watching joints move." },
+    { t: "Mechanical (non-PS) 4600SU: same play check, no reservoir. Steering box may have a drain & refill schedule on the gear oil inside — see workshop manual." },
+  ],
+};
+
+// ---- Inspections ---------------------------------------------------------
+const PROC_DAILY = {
+  id: "daily",
+  tag: "I.I",
+  name: "Daily pre-use inspection",
+  interval: "Before every use",
+  time: "≈ 5 min",
+  difficulty: "Easy",
+  tools: ["Clean rag"],
+  parts: [],
+  steps: [
+    { t: "Walk around the tractor — any drips on the ground beneath the engine, transmission, or rear-axle housing?" },
+    { t: "Pull, wipe, reinsert, read the engine oil dipstick. Top up before starting if at or below the lower mark." },
+    { t: "Coolant level visible in the radiator (cold only!)." },
+    { t: "Trans dipstick (front of seat, under floor plate) and rear-axle / hydraulic dipstick (behind seat). Both should be at the upper mark with linkage DOWN." },
+    { t: "Squeeze the air-filter rubber dust valve. Dust should be DRY — wet/muddy = leak upstream." },
+    { t: "Tyre pressures by eye — a soft front tyre will be obvious. Spec: front ≈ 1.8 bar, rear ≈ 1.0 bar for ag use." },
+    { t: "Switch the key to position I: instrument-panel lamps light (oil pressure, charge, glow). Test the horn." },
+    { t: "Lights front and rear — check from outside. Indicators (if fitted) flash." },
+    { t: "Sit, handbrake set, gear lever in neutral, depress clutch — free play feels normal." },
+    { t: "Start. Oil pressure light extinguishes within 5 seconds. Charge light extinguishes off-idle. Listen for any new noises before putting the tractor to work." },
+  ],
+};
+
+const PROC_BATTERY = {
+  id: "battery",
+  tag: "I.II",
+  name: "Battery service",
+  interval: "Every 50 h",
+  time: "≈ 10 min",
+  difficulty: "Easy",
+  tools: ["10 mm spanner (clamps)", "Stiff brush", "Distilled water", "Multimeter", "Petroleum jelly"],
+  parts: [
+    { label: "Distilled water", code: "as required" },
+  ],
+  steps: [
+    { t: "PPE: glasses and gloves. Battery acid burns skin and ruins eyes — do not skip this." },
+    { t: "Disconnect the NEGATIVE terminal first, then the positive. Lift the battery clear if cleaning needed.", tip: "Reverse on reassembly: positive first, then negative." },
+    { t: "Inspect the case for cracks or bulging. Bulging = a failing cell; replace." },
+    { t: "For non-sealed batteries: unscrew the cell caps. Electrolyte should cover the plates by ≈ 10 mm. Top up with DISTILLED water only — never tap water, never acid." },
+    { t: "Clean terminals: scrub with a brush, then a paste of bicarb and water to neutralise corrosion. Rinse and dry. Smear petroleum jelly on the post and clamp." },
+    { t: "Reconnect: positive first, negative last. Clamps firm but not crushed — lead is soft." },
+    { t: "Measure resting voltage (no load, after a couple of hours): ≥ 12.6 V healthy, 12.3 V tired, < 12.0 V failing." },
+    { t: "Measure charging voltage at idle: 13.8–14.4 V. Outside that range, alternator or regulator is suspect.", tip: "Many 4600s have been converted from a dynamo to a Lucas A127 alternator — sensible upgrade for reliability." },
+    { t: "Winter lay-up: smart trickle charger on. Lead-acid hates sitting flat at low temperatures." },
+  ],
+};
+
+const PROC_COOLING_INSP = {
+  id: "cooling-insp",
+  tag: "I.III",
+  name: "Cooling system inspection",
+  interval: "Annually or every 200 h",
+  time: "≈ 10 min",
+  difficulty: "Easy",
+  tools: ["Torch", "Soft brush", "Low-pressure air or water"],
+  parts: [],
+  steps: [
+    { t: "Engine cool. Inspect both radiator hoses end-to-end. Look for swelling, oily film, cracks at the clip ends, or surface checking. Squeeze — a spongy feel = lost plies and imminent failure." },
+    { t: "Inspect spring clips for corrosion. Replace any clip that does not return to shape when squeezed." },
+    { t: "Check the radiator core for chaff, leaves, or insect debris — blow from the ENGINE SIDE outwards with low-pressure air or water. Never run a wire through the fins." },
+    { t: "Check the radiator cap seal and pressure rating (0.9 bar typically). Hard or split seal = new cap. Cheap insurance against summer overheats." },
+    { t: "Look for white crusty deposits at hose joints or the water-pump weep hole — sign of a slow coolant leak." },
+    { t: "With the engine warm: feel the upper hose. A thump as the thermostat opens should be felt, then the hose stiffens. A hose that never gets hot = stuck-closed thermostat." },
+  ],
+};
+
+const PROC_FUEL_INSP = {
+  id: "fuel-insp",
+  tag: "I.IV",
+  name: "Fuel system inspection",
+  interval: "Annually or every 200 h",
+  time: "≈ 10 min",
+  difficulty: "Easy",
+  tools: ["Torch", "Clean rag"],
+  parts: [],
+  steps: [
+    { t: "Trace every rubber fuel line from the tank, through the filter, to the injection pump. Any line older than ten years should be replaced regardless of how it looks.", tip: "Modern diesel with biodiesel content attacks aged rubber. The lines you can't see on the underside of the tank are the ones that fail." },
+    { t: "Look for weeping at clips, swelling adjacent to clips, hairline cracks when flexed, or a sticky feel — all are end-of-life signs." },
+    { t: "Check the tank breather (top of the filler cap or a small line off the tank). A blocked breather creates vacuum and starves the engine on long runs." },
+    { t: "Drain the sediment from the filter bowl into a clear jar — water sits below diesel in a separate layer. Any water = check the tank for water ingress." },
+    { t: "Inspect the high-pressure pipes (steel) from the CAV DPA pump to the injectors for chafing where they cross brackets. Any rub-marked section is a failure waiting to happen." },
+    { t: "Check the mechanical lift pump on the side of the engine for diesel weeping at its mounting flange or shaft seal." },
+  ],
+};
+
+const PROC_INJECTORS = {
+  id: "injectors",
+  tag: "I.V",
+  name: "Injector check (pop-test)",
+  interval: "Every 600 h or on symptom",
+  time: "≈ 1.5 h to remove; specialist work to test",
+  difficulty: "Medium (sending out)",
+  tools: ["19 mm (clamp)", "17 mm + 19 mm flare-nut spanners", "Injector puller"],
+  parts: [
+    { label: "Copper washers (×3)", code: "renew on refit" },
+    { label: "Pop-test service", code: "diesel specialist" },
+  ],
+  steps: [
+    { t: "Symptoms calling for this job: lumpy idle, black smoke under load that doesn't clear with a new air filter, knock at idle, hard hot-starting." },
+    { t: "Engine cold. Clean the area around each injector head meticulously with a brush and compressed air — ANY grit dropped into the cylinder during reassembly is catastrophic." },
+    { t: "Disconnect the leak-off pipe (small-bore) from the tops of the injectors." },
+    { t: "Crack the high-pressure pipe unions at both ends (pump and injector) with a flare-nut spanner. Cover the open ports with clean rag the moment a pipe is free.", tip: "NEVER let an open HP pipe spray onto skin. At running pressure the spray will inject diesel into your bloodstream." },
+    { t: "Unbolt the injector clamp (19 mm, one bolt per injector). Lift the injector clear — gentle rocking, slide hammer if stuck. Never lever against alloy." },
+    { t: "Recover the copper washer from each injector seat. ALWAYS renew — reusing means a leaking seal and a burnt tip." },
+    { t: "Bag and label each injector by cylinder number. Take all three to a diesel specialist (Diesel Bob or similar). Pop-test target for the BSD-333 family: opens at ≈ 17.5 MPa (175 bar), fine atomised cone, no dribble.", tip: "DN-type pintle injectors are widely cleaned and re-set rather than replaced. Plan for £40–80 per injector to test + service." },
+    { t: "On refit: new copper washer in each seat, drop the injector in, torque the clamp bolt to 25 Nm. Reconnect HP pipes — flare nuts snug, then 1/6 turn (no more, or you crack the union)." },
+    { t: "Bleed the fuel system as in F.II. Crank with the throttle wide open. First start may be lumpy for a few seconds as the last air clears." },
+  ],
+};
+
+// ---- Torque + troubleshooting --------------------------------------------
+const TORQUES = [
+  { item: "Sump drain plug", value: "35 Nm" },
+  { item: "Oil filter (after gasket contact)", value: "¾ turn by hand" },
+  { item: "Transmission drain plug", value: "55 Nm" },
+  { item: "Rear-axle drain plug", value: "55 Nm" },
+  { item: "Hydraulic filter (after gasket contact)", value: "¾ turn by hand" },
+  { item: "Trans strainer cover", value: "22 Nm" },
+  { item: "Cylinder head bolts (cold)", value: "115 Nm in 3 stages" },
+  { item: "Rocker cover", value: "14 Nm" },
+  { item: "Injector clamp", value: "25 Nm" },
+  { item: "Glow plug", value: "20 Nm" },
+  { item: "Wheel nuts — front", value: "170 Nm star pattern" },
+  { item: "Wheel nuts — rear", value: "270 Nm star pattern" },
+  { item: "Fan / alternator pivot", value: "45 Nm" },
+  { item: "PTO output guard", value: "50 Nm" },
+];
+
+const TROUBLES = [
+  { sym: "Won't start — cranks but no fire",
+    causes: ["Air in fuel system (most common)", "Stop-control lever stuck", "Stale or waxed diesel", "Worn injection-pump timing"],
+    fix: "Bleed the fuel system thoroughly (F.II). Check the stop-control cable returns fully to RUN. Drain and refresh fuel if it's been sitting."
+  },
+  { sym: "White smoke at start — clears warm",
+    causes: ["Cold engine, normal", "Low compression on one cylinder", "Late injection timing"],
+    fix: "If persistent past 2 minutes warm, compression test. If isolated to one cylinder, valves or rings."
+  },
+  { sym: "Black smoke under load",
+    causes: ["Restricted air filter", "Worn / dribbling injector", "Over-fuelling at the pump"],
+    fix: "Service air filter first (F.III). Pop-test injectors (I.V) if smoke persists. Pump fuelling-screw adjustments are pump-shop work."
+  },
+  { sym: "Blue smoke",
+    causes: ["Oil burning — worn valve stem seals, rings", "Over-filled sump"],
+    fix: "Check oil level first. Compression / leak-down to confirm."
+  },
+  { sym: "Hydraulic lift weak or slow",
+    causes: ["Low UTTO level", "Blocked hydraulic filter", "Worn pump", "Relief valve set low"],
+    fix: "Check level cold. Renew filter (F.IV). Pressure-test relief valve (target ≈ 175 bar). Pump rebuild kits are available."
+  },
+  { sym: "Hydraulic lift drifts down with load",
+    causes: ["Worn lift-control valve seals", "Bypass valve held off seat", "Worn lift cylinder seals"],
+    fix: "Workshop job — lift cover off, inspect control valve and seals. Common at high hours."
+  },
+  { sym: "Overheating",
+    causes: ["Air-blocked radiator core", "Failed thermostat stuck shut", "Slipping fan belt", "Low coolant / scaled block", "Failed water pump"],
+    fix: "Blow rad from engine side. Replace thermostat. Tension belt. Flush system. Pump squeaks or weeps = replace."
+  },
+  { sym: "PS heavy or notchy",
+    causes: ["Low ATF", "Air in PS system", "Worn PS pump", "Worn steering box"],
+    fix: "Top up ATF, cycle lock-to-lock at idle to bleed. Pump or box may need rebuild."
+  },
+  { sym: "Battery flat overnight",
+    causes: ["Parasitic draw (interior light, voltage regulator)", "Failed cell", "Alternator not charging"],
+    fix: "Resting voltage (>12.5 V), idle charge voltage (13.8–14.4 V), pull fuses to find a draw."
+  },
+  { sym: "Brakes pull to one side",
+    causes: ["Uneven free play L vs R", "Oil contamination on one set of linings", "Worn linkage bushes"],
+    fix: "Re-adjust to equal free play (A.IV). Oil on linings means a leaking axle seal — fix the source before re-lining."
+  },
+];
+
+// ==========================================================================
+// Reusable building blocks
+// ==========================================================================
+
+function Procedure({ p, openByDefault = false }) {
+  const [open, setOpen] = React.useState(openByDefault);
+  const [checked, setChecked] = React.useState(() => p.steps.map(() => false));
+  const done = checked.filter(Boolean).length;
+  const pct = done / p.steps.length;
+
+  const toggle = (i) => setChecked(prev => prev.map((v, idx) => idx === i ? !v : v));
+  const reset = (e) => { e.stopPropagation(); setChecked(p.steps.map(() => false)); };
+
+  return (
+    <div className={"proc" + (open ? " open" : "")} id={p.id}>
+      <div className="proc-head" onClick={() => setOpen(o => !o)}>
+        <div className="proc-title">
+          <span className="proc-tag">{p.tag}</span>
+          <span className="proc-name">{p.name}</span>
+        </div>
+        <div className="proc-meta">
+          <span><strong>{p.time}</strong></span>
+          <span>↻ <strong>{p.interval.split(" / ")[0].replace("Every ", "")}</strong></span>
+          <span className="proc-chev">›</span>
+        </div>
+      </div>
+      <div className="proc-body">
+        <div className="grid grid-3" style={{margin: "18px 0"}}>
+          <div className="stat"><div className="stat-label">Interval</div><div className="stat-value mono" style={{fontSize: 13}}>{p.interval}</div></div>
+          <div className="stat"><div className="stat-label">Time</div><div className="stat-value mono">{p.time}</div></div>
+          <div className="stat"><div className="stat-label">Difficulty</div><div className="stat-value" style={{fontSize: 17}}>{p.difficulty}</div></div>
+        </div>
+
+        {p.parts.length > 0 && (
+          <React.Fragment>
+            <h4>Parts</h4>
+            <div className="parts-strip">
+              {p.parts.map((pt, i) => (
+                <span className="part-pill" key={i}>
+                  <span className="label">{pt.label}</span>
+                  <span className="mono">{pt.code}</span>
+                </span>
+              ))}
+            </div>
+          </React.Fragment>
+        )}
+
+        <h4>Tools</h4>
+        <p style={{fontSize: 15, color: "var(--ink-2)"}}>{p.tools.join(" · ")}</p>
+
+        <h4>Procedure</h4>
+        <div className="step-bar">
+          <div className="step-bar-progress" style={{"--p": pct}} />
+          <div className="step-bar-text">{done} / {p.steps.length} done</div>
+          <button onClick={reset}>Reset</button>
+        </div>
+
+        {p.steps.map((s, i) => (
+          <div key={i} className={"step" + (checked[i] ? " done" : "")}>
+            <button className={"step-check" + (checked[i] ? " done" : "")} onClick={() => toggle(i)} aria-label={"step " + (i+1)} />
+            <div className="step-body">
+              <div>
+                <span className="step-num">{i+1}.</span>
+                <span className="step-text">{s.t}</span>
+              </div>
+              {s.tip && <div className="step-tip">{s.tip}</div>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
+
+function Chapter({ num, eyebrow, title, italic, lede }) {
+  return (
+    <React.Fragment>
+      <div className="chapter">
+        <div className="chapter-eyebrow">{eyebrow}</div>
+        <div className="chapter-numeral">{ROMAN[num] || num}</div>
+        <h2 className="chapter-title">{title} {italic && <span className="it">{italic}</span>}</h2>
+      </div>
+      {lede && <p className="sec-lede">{lede}</p>}
+    </React.Fragment>
+  );
+}
+
+// ==========================================================================
+// Sections
+// ==========================================================================
+
+function SectionOverview() {
+  return (
+    <section data-section="overview" data-screen-label="01 Cover">
+      <div className="hero">
+        <div className="hero-eyebrow">Owner's Workshop Manual · Edition 2026 · UK</div>
+        <div className="hero-double-rule" />
+        <div className="hero-make">Ford</div>
+        <div className="hero-model">4600</div>
+        <p className="hero-subline">
+          A workshop reference for the Basildon-built 4600 — Ford's 200-series successor and the
+          backbone of UK livestock and arable farms across the late 1970s and into the 1980s. Built
+          around the 3-cylinder BSD 333 diesel, an 8-speed gearbox, and a separate hydraulic lift system.
+        </p>
+        <div className="hero-tag-row">
+          <span className="hero-tag">BSD 333 · 3.3 L</span>
+          <span className="hero-tag">52 hp @ 2200 rpm</span>
+          <span className="hero-tag">8 × 2 transmission</span>
+          <span className="hero-tag">Live PTO</span>
+        </div>
+      </div>
+
+      <div className="meta-strip">
+        <div className="meta-cell"><div className="meta-k">Engine</div><div className="meta-v">BSD 333</div></div>
+        <div className="meta-cell"><div className="meta-k">Cylinders</div><div className="meta-v">3 · IDI</div></div>
+        <div className="meta-cell"><div className="meta-k">Capacity</div><div className="meta-v">201 cu in</div></div>
+        <div className="meta-cell"><div className="meta-k">Power</div><div className="meta-v">52 hp</div></div>
+        <div className="meta-cell"><div className="meta-k">Built</div><div className="meta-v">Basildon</div></div>
+        <div className="meta-cell"><div className="meta-k">Years</div><div className="meta-v">1975–81</div></div>
+      </div>
+
+      <h3>About this tractor</h3>
+      <div className="drop">
+        <p>
+          The Ford 4600 was assembled at the Basildon plant in Essex from 1975 until it gave way to
+          the Ford 10-series in 1981. It sits in the middle of the Ford "thousand-series" line —
+          larger than the 2600 and 3600, smaller than the 5600 and 6600 — and it became the most
+          common general-purpose tractor on small UK livestock and arable farms of the period.
+        </p>
+        <p>
+          Mechanically the 4600 is famously straightforward: a 3-cylinder 201 cu in (3.3 L) BSD 333
+          indirect-injection diesel, an 8-speed partially-synchromesh gearbox, a live PTO, and a
+          well-proven hydraulic lift system. Parts are still widely stocked in the UK, and the
+          machines repay a sensible service schedule with decades more work.
+        </p>
+      </div>
+
+      <h3>Before you start</h3>
+      <div className="callout">
+        <span className="callout-tag">Verify before ordering</span>
+        Ford made many running changes through the 1975–1981 production run. Always check part
+        numbers against the dataplate (under the bonnet, RH side) before placing an order —
+        particularly belts, gaskets, the head set, and the injection pump.
+      </div>
+      <div className="callout warn">
+        <span className="callout-tag">Safety</span>
+        Park on level ground, handbrake on, key out, PTO disengaged. Work on a cold engine for any
+        cooling-system, valve, or injector work. Wear gloves when handling diesel and used oil.
+      </div>
+      <div className="callout danger">
+        <span className="callout-tag">Diesel injection</span>
+        Never crack high-pressure injector pipes with your finger underneath. At 175 bar, a pinhole
+        will inject diesel into your bloodstream. Use rag and distance.
+      </div>
+
+      <h3>Specifications</h3>
+      <div className="specblock">
+        {Object.entries(SPECS).map(([k, v]) => (
+          <React.Fragment key={k}>
+            <div className="k">{k}</div>
+            <div className="v">{v}</div>
+          </React.Fragment>
+        ))}
+      </div>
+
+      <h3>Capacities</h3>
+      <div className="grid grid-3">
+        {CAPACITIES.map((c, i) => (
+          <div className="stat" key={i}>
+            <div className="stat-label">{c.k}</div>
+            <div className="stat-value">{c.v}</div>
+            {c.t && <div className="stat-note">{c.t}</div>}
+          </div>
+        ))}
+      </div>
+
+      <h3>Fluids</h3>
+      <div className="table-scroll">
+        <table>
+          <thead><tr><th>Application</th><th>Specification</th><th>Notes</th></tr></thead>
+          <tbody>
+            {FLUIDS.map((f, i) => (
+              <tr key={i}>
+                <td style={{fontWeight: 600}}>{f.k}</td>
+                <td className="mono">{f.spec}</td>
+                <td style={{color: "var(--ink-3)", fontStyle: "italic"}}>{f.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function SectionSchedule() {
+  return (
+    <section data-section="schedule" data-screen-label="02 Schedule">
+      <Chapter num={2} eyebrow="Chapter the Second" title="Service" italic="schedule"
+        lede="Hour-based intervals in line with Ford's original service tables for the 4600. Whichever comes first — hours on the clock or the calendar — drives the work. Tap any task to jump to its procedure." />
+
+      <div className="timeline">
+        {SCHEDULE.map((row, i) => (
+          <div className={"tl-row" + (row.major ? " major" : "")} key={i}>
+            <div className="tl-hours">
+              {row.hours.split(" / ")[0]}
+              {row.hours.includes("/") && <small>{row.hours.split(" / ").slice(1).join(" / ")}</small>}
+            </div>
+            <div className="tl-tasks">
+              {row.tasks.map((t, j) => (
+                <button
+                  className={"tl-task " + t.kind}
+                  key={j}
+                  onClick={() => {
+                    if (!t.link) return;
+                    const el = document.getElementById(t.link);
+                    if (el) {
+                      el.classList.add("open");
+                      const top = el.getBoundingClientRect().top + window.scrollY - 20;
+                      window.scrollTo({ top, behavior: "smooth" });
+                    }
+                  }}
+                >
+                  {t.kind === "replace" ? "↻ " : "✓ "}{t.t}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="callout">
+        <span className="callout-tag">Reading the schedule</span>
+        <strong>Blue pills</strong> are <em>replace</em> items; cream pills are <em>check / inspect</em>.
+        The first-50-hour run-in service is non-negotiable on a freshly-rebuilt machine — fresh
+        machining swarf settles into the oil and gearbox sumps and must come out.
+      </div>
+    </section>
+  );
+}
+
+function SectionFilters() {
+  return (
+    <section data-section="filters" data-screen-label="03 Filters & fluids">
+      <Chapter num={3} eyebrow="Chapter the Third" title="Filters &" italic="fluids"
+        lede="Five fluid systems keep the 4600 alive: engine oil, fuel, air, hydraulic lift, and the transmission. Each procedure below is self-contained — click to expand the steps and tick them off as you go." />
+
+      <Procedure p={PROC_ENGINE_OIL} openByDefault={true} />
+      <Procedure p={PROC_FUEL} />
+      <Procedure p={PROC_AIR} />
+      <Procedure p={PROC_HYD} />
+      <Procedure p={PROC_TRANS} />
+    </section>
+  );
+}
+
+function SectionLube() {
+  return (
+    <section data-section="lube" data-screen-label="04 Lubrication & cooling">
+      <Chapter num={4} eyebrow="Chapter the Fourth" title="Lubrication &" italic="cooling"
+        lede="Greasing on a 50-hour cycle, coolant on a long interval. Skipping the grease costs you a king-pin; skipping the coolant costs you a head gasket." />
+
+      <Procedure p={PROC_GREASE} openByDefault={true} />
+      <Procedure p={PROC_COOLANT} />
+
+      <h3>Greasing points <span className="small-tag">{GREASE_POINTS.reduce((n, z) => n + z.points.length, 0)} total</span></h3>
+      <div className="grid grid-2">
+        {GREASE_POINTS.map((g, i) => (
+          <div key={i} style={{padding: "14px 16px", background: "var(--paper-2)", borderTop: "1px solid var(--ink)"}}>
+            <div style={{fontFamily: '"IBM Plex Sans", sans-serif', fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 8, fontWeight: 600}}>{g.zone}</div>
+            <ul style={{margin: 0, paddingLeft: 18, fontSize: 15, lineHeight: 1.7, color: "var(--ink-2)", fontFamily: '"Newsreader", serif'}}>
+              {g.points.map((p, j) => <li key={j}>{p}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SectionAdjustments() {
+  return (
+    <section data-section="adjustments" data-screen-label="05 Adjustments">
+      <Chapter num={5} eyebrow="Chapter the Fifth" title="Adjustments &" italic="settings"
+        lede="Six adjustments keep the 4600 honest: valves, fan belt, clutch, brakes, wheel torque, and the steering. None require special tools beyond a feeler gauge and a torque wrench." />
+
+      <Procedure p={PROC_VALVES} openByDefault={true} />
+      <Procedure p={PROC_FAN_BELT} />
+      <Procedure p={PROC_CLUTCH} />
+      <Procedure p={PROC_BRAKES} />
+      <Procedure p={PROC_WHEELS} />
+      <Procedure p={PROC_STEERING} />
+    </section>
+  );
+}
+
+function SectionInspections() {
+  return (
+    <section data-section="inspections" data-screen-label="06 Inspections">
+      <Chapter num={6} eyebrow="Chapter the Sixth" title="Inspections &" italic="diagnostics"
+        lede="Walk-arounds and quick visual checks that catch failures before they strand you in a field. Cheap to do, expensive to skip." />
+
+      <Procedure p={PROC_DAILY} openByDefault={true} />
+      <Procedure p={PROC_BATTERY} />
+      <Procedure p={PROC_COOLING_INSP} />
+      <Procedure p={PROC_FUEL_INSP} />
+      <Procedure p={PROC_INJECTORS} />
+    </section>
+  );
+}
+
+function SectionParts() {
+  const [q, setQ] = React.useState("");
+  const [cat, setCat] = React.useState("All");
+  const filtered = PARTS.filter(p => {
+    if (cat !== "All" && p.cat !== cat) return false;
+    if (!q) return true;
+    const s = (p.name + " " + p.yanmar + " " + p.alts.join(" ") + " " + p.suppliers + " " + p.notes).toLowerCase();
+    return s.includes(q.toLowerCase());
+  });
+
+  return (
+    <section data-section="parts" data-screen-label="07 UK parts">
+      <Chapter num={7} eyebrow="Chapter the Seventh" title="UK parts" italic="list"
+        lede="Original Ford part numbers alongside commonly stocked UK aftermarket equivalents. Prices are typical 2026 retail, excluding VAT and post — treat them as orientation only." />
+
+      <div className="toolbar">
+        <input className="search-input" placeholder="Search parts, numbers, suppliers..." value={q} onChange={e => setQ(e.target.value)} />
+        <div className="filter-chips">
+          {PART_CATS.map(c => (
+            <button key={c} className={"chip" + (cat === c ? " on" : "")} onClick={() => setCat(c)}>{c}</button>
+          ))}
+        </div>
+      </div>
+
+      <div style={{fontSize: 11, color: "var(--ink-3)", marginBottom: 8, fontFamily: '"IBM Plex Mono", monospace', letterSpacing: "0.1em"}}>
+        showing {filtered.length} of {PARTS.length}
+      </div>
+
+      <div className="parts-table-wrap table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style={{width: "20%"}}>Part</th>
+              <th style={{width: "16%"}}>Ford №</th>
+              <th>UK aftermarket cross-refs</th>
+              <th style={{width: "12%"}}>Price (≈)</th>
+              <th style={{width: "18%"}}>Suppliers</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((p, i) => (
+              <tr key={i}>
+                <td>
+                  <div style={{fontWeight: 600}}>{p.name}</div>
+                  <div style={{fontSize: 12, color: "var(--ink-3)", marginTop: 2, fontStyle: "italic"}}>{p.cat}{p.notes && " · " + p.notes}</div>
+                </td>
+                <td className="mono">{p.yanmar}</td>
+                <td>
+                  <div style={{display: "flex", flexWrap: "wrap", gap: 4}}>
+                    {p.alts.map((a, j) => (
+                      <span key={j} className="mono" style={{fontSize: 12, padding: "2px 7px", background: "var(--paper-2)", border: "1px solid var(--rule)"}}>{a}</span>
+                    ))}
+                  </div>
+                </td>
+                <td className="mono">{p.price}</td>
+                <td style={{fontSize: 13, color: "var(--ink-2)"}}>{p.suppliers}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="parts-cards">
+        {filtered.map((p, i) => (
+          <div className="pcard" key={i}>
+            <div className="pcard-head">
+              <div>
+                <div className="pcard-name">{p.name}</div>
+                {p.notes && <div className="pcard-notes">{p.notes}</div>}
+              </div>
+              <div className="pcard-cat">{p.cat}</div>
+            </div>
+            <div className="pcard-row">
+              <div className="k">Ford</div>
+              <div className="v mono">{p.yanmar}</div>
+            </div>
+            <div className="pcard-row">
+              <div className="k">UK alt</div>
+              <div className="v">
+                <div className="pcard-alts">
+                  {p.alts.map((a, j) => <span className="pcard-alt" key={j}>{a}</span>)}
+                </div>
+              </div>
+            </div>
+            <div className="pcard-row">
+              <div className="k">Price</div>
+              <div className="v mono">{p.price}</div>
+            </div>
+            <div className="pcard-row">
+              <div className="k">Source</div>
+              <div className="v" style={{fontSize: 12, color: "var(--ink-2)"}}>{p.suppliers}</div>
+            </div>
+          </div>
+        ))}
+        {filtered.length === 0 && (
+          <div style={{padding: 24, textAlign: "center", color: "var(--ink-3)", border: "1px dashed var(--rule)", fontSize: 13, fontStyle: "italic"}}>
+            Nothing matches "{q}".
+          </div>
+        )}
+      </div>
+
+      <div className="callout" style={{marginTop: 28}}>
+        <span className="callout-tag">UK supplier shortlist</span>
+        <div className="grid grid-2" style={{gap: 8, marginTop: 6}}>
+          <div><strong>Agriline</strong> — comprehensive Ford / New Holland ag parts.</div>
+          <div><strong>Sparex</strong> — universal agri-replacement, fast UK despatch.</div>
+          <div><strong>Hy-Capacity UK</strong> — engine kits, gaskets, clutches.</div>
+          <div><strong>Diesel Bob (Goostrey)</strong> — CAV/Lucas DPA specialist for the BSD.</div>
+          <div><strong>Vintage Tractor Spares</strong> — decals, trim, hard-to-find period parts.</div>
+          <div><strong>Carrs Billington / Mole Valley Farmers</strong> — fluids and grease in bulk.</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SectionTorque() {
+  return (
+    <section data-section="torque" data-screen-label="08 Torque & faults">
+      <Chapter num={8} eyebrow="Chapter the Eighth" title="Torque values &" italic="troubleshooting"
+        lede="A quick-reference torque card and a symptom-driven fault guide for the issues that put 4600s in the workshop most often." />
+
+      <h3>Torque values</h3>
+      <div className="grid grid-2">
+        <div className="table-scroll">
+          <table>
+            <thead><tr><th>Fastener</th><th>Torque</th></tr></thead>
+            <tbody>
+              {TORQUES.slice(0, 7).map((t, i) => (
+                <tr key={i}><td>{t.item}</td><td className="mono">{t.value}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="table-scroll">
+          <table>
+            <thead><tr><th>Fastener</th><th>Torque</th></tr></thead>
+            <tbody>
+              {TORQUES.slice(7).map((t, i) => (
+                <tr key={i}><td>{t.item}</td><td className="mono">{t.value}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 style={{marginTop: 48}}>Troubleshooting</h3>
+      <div>
+        {TROUBLES.map((tr, i) => (
+          <details key={i}>
+            <summary>
+              <span className="mono" style={{fontSize: 11, color: "var(--blue)", marginRight: 10, letterSpacing: "0.08em", fontWeight: 600}}>T-{String(i+1).padStart(2,"0")}</span>
+              {tr.sym}
+            </summary>
+            <div style={{marginTop: 14, fontSize: 15}}>
+              <div style={{display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 10}}>
+                {tr.causes.map((c, j) => (
+                  <span key={j} style={{padding: "3px 9px", background: "var(--paper-2)", border: "1px solid var(--rule)", fontSize: 13, color: "var(--ink-2)", fontFamily: '"Newsreader", serif'}}>{c}</span>
+                ))}
+              </div>
+              <div style={{color: "var(--ink-2)", lineHeight: 1.6}}>
+                <strong style={{color: "var(--blue)", fontFamily: '"IBM Plex Sans", sans-serif', fontSize: 11, letterSpacing: "0.18em", textTransform: "uppercase"}}>Approach — </strong>
+                {tr.fix}
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+
+      <h3 style={{marginTop: 48}}>Service log</h3>
+      <ServiceLog />
+    </section>
+  );
+}
+
+function ServiceLog() {
+  const [rows, setRows] = React.useState(() => {
+    try { return JSON.parse(localStorage.getItem("ford4600-log") || "[]"); }
+    catch { return []; }
+  });
+  const [draft, setDraft] = React.useState({date: "", hours: "", work: ""});
+
+  React.useEffect(() => {
+    localStorage.setItem("ford4600-log", JSON.stringify(rows));
+  }, [rows]);
+
+  const add = () => {
+    if (!draft.date && !draft.hours && !draft.work) return;
+    setRows([{...draft, id: Date.now()}, ...rows]);
+    setDraft({date: "", hours: "", work: ""});
+  };
+  const del = (id) => setRows(rows.filter(r => r.id !== id));
+
+  return (
+    <div>
+      <p style={{fontSize: 16, fontStyle: "italic"}}>A persistent service log lives in your browser. Useful between visits; not a substitute for the paper book that lives with the tractor.</p>
+      <div className="log-grid">
+        <input className="search-input" placeholder="Date" value={draft.date} onChange={e => setDraft({...draft, date: e.target.value})}/>
+        <input className="search-input" placeholder="Hours" inputMode="numeric" value={draft.hours} onChange={e => setDraft({...draft, hours: e.target.value})}/>
+        <input className="search-input work" placeholder="Work carried out (oil & filter, valves set, etc.)" value={draft.work} onChange={e => setDraft({...draft, work: e.target.value})}/>
+        <button className="add" onClick={add} style={{padding: "12px 22px", background: "var(--blue)", color: "var(--paper)", border: "none", cursor: "pointer", letterSpacing: "0.1em", textTransform: "uppercase", fontSize: 12, fontFamily: '"IBM Plex Sans", sans-serif', fontWeight: 600}}>Add entry</button>
+      </div>
+      {rows.length > 0 ? (
+        <div className="table-scroll">
+          <table>
+            <thead><tr><th style={{width: 130}}>Date</th><th style={{width: 80}}>Hours</th><th>Work</th><th style={{width: 30}}></th></tr></thead>
+            <tbody>
+              {rows.map(r => (
+                <tr key={r.id}>
+                  <td className="mono">{r.date || "—"}</td>
+                  <td className="mono">{r.hours || "—"}</td>
+                  <td>{r.work}</td>
+                  <td><button onClick={() => del(r.id)} style={{background: "transparent", border: "none", color: "var(--ink-3)", cursor: "pointer", fontSize: 20, padding: "4px 8px", minHeight: 32}}>×</button></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div style={{padding: 24, textAlign: "center", color: "var(--ink-3)", border: "1px dashed var(--rule)", fontSize: 14, fontStyle: "italic"}}>
+          No entries yet. Add the next service and it will stick around until you clear your browser.
+        </div>
+      )}
+    </div>
+  );
+}
+
+Object.assign(window, {
+  SectionOverview, SectionSchedule, SectionFilters,
+  SectionLube, SectionAdjustments, SectionInspections,
+  SectionParts, SectionTorque,
+});
+
+</script>
+<script type="text/babel" data-presets="react">
+/* ===== ford-app.jsx ===== */
+// ford-app.jsx — Ford 4600 shell + nav + tweaks
+const { useState, useEffect } = React;
+
+const NAV = [
+  { id: "overview",     num: "I",    label: "Cover & specification" },
+  { id: "schedule",     num: "II",   label: "Service schedule" },
+  { id: "filters",      num: "III",  label: "Filters & fluids" },
+  { id: "lube",         num: "IV",   label: "Lubrication & cooling" },
+  { id: "adjustments",  num: "V",    label: "Adjustments" },
+  { id: "inspections",  num: "VI",   label: "Inspections" },
+  { id: "parts",        num: "VII",  label: "UK parts" },
+  { id: "torque",       num: "VIII", label: "Torque & faults" },
+];
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "#003a78",
+  "density": "comfortable"
+}/*EDITMODE-END*/;
+
+function App() {
+  const [active, setActive] = useState("overview");
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [tweaks, setTweak] = window.useTweaks
+    ? window.useTweaks(TWEAK_DEFAULTS)
+    : [TWEAK_DEFAULTS, () => {}];
+
+  useEffect(() => {
+    document.documentElement.style.setProperty("--blue", tweaks.accent);
+  }, [tweaks.accent]);
+
+  useEffect(() => {
+    document.body.style.fontSize = tweaks.density === "compact" ? "15px" : tweaks.density === "spacious" ? "19px" : "17px";
+  }, [tweaks.density]);
+
+  useEffect(() => {
+    document.body.classList.toggle("no-scroll", drawerOpen);
+  }, [drawerOpen]);
+
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === "Escape") setDrawerOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActive(visible[0].target.dataset.section);
+    }, { rootMargin: "-10% 0px -70% 0px", threshold: 0 });
+    document.querySelectorAll("section[data-section]").forEach(s => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
+  const goTo = (id) => {
+    setDrawerOpen(false);
+    requestAnimationFrame(() => {
+      const el = document.querySelector(`section[data-section="${id}"]`);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY - 20;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    });
+  };
+
+  const TweaksPanel = window.TweaksPanel;
+  const TweakSection = window.TweakSection;
+  const TweakRadio = window.TweakRadio;
+  const TweakColor = window.TweakColor;
+
+  const activeNav = NAV.find(n => n.id === active) || NAV[0];
+
+  return (
+    <div className="app">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="topbar-brand">
+            <span className="topbar-mark">Ford</span>
+            <span className="topbar-num">4600</span>
+          </div>
+          <button className="menu-btn" onClick={() => setDrawerOpen(true)} aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+        </div>
+        <div className="topbar-active" style={{width: "100%", textAlign: "left", paddingBottom: 8}}>
+          Chapter {activeNav.num}
+          <strong>{activeNav.label}</strong>
+        </div>
+      </header>
+
+      <div className={"scrim" + (drawerOpen ? " show" : "")} onClick={() => setDrawerOpen(false)} />
+
+      <aside className={"rail" + (drawerOpen ? " open" : "")}>
+        <button className="rail-close" onClick={() => setDrawerOpen(false)} aria-label="Close menu">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+
+        <div className="brand">
+          <div className="brand-eyebrow">Owner's Manual</div>
+          <h1 className="brand-title">Ford <span className="it">tractor</span></h1>
+          <div className="brand-num">4600</div>
+          <div className="brand-sub">
+            BSD 333 · 3.3 L · 52 hp<br/>
+            Basildon · 1975–1981<br/>
+            Edition 2026 · UK
+          </div>
+        </div>
+
+        <nav className="nav">
+          <div className="nav-group">Contents</div>
+          {NAV.map(n => (
+            <button
+              key={n.id}
+              className={"nav-item" + (active === n.id ? " active" : "")}
+              onClick={() => goTo(n.id)}
+            >
+              <span className="num">{n.num}.</span>
+              <span>{n.label}</span>
+            </button>
+          ))}
+        </nav>
+
+        <div className="rail-foot">
+          Compiled for the<br/>
+          Basildon-built 4600.<br/>
+          Verify part numbers<br/>
+          against the dataplate<br/>
+          before ordering.
+        </div>
+      </aside>
+
+      <main>
+        <div className="doc">
+          <SectionOverview />
+          <div style={{height: 80}}/>
+          <SectionSchedule />
+          <div style={{height: 80}}/>
+          <SectionFilters />
+          <div style={{height: 80}}/>
+          <SectionLube />
+          <div style={{height: 80}}/>
+          <SectionAdjustments />
+          <div style={{height: 80}}/>
+          <SectionInspections />
+          <div style={{height: 80}}/>
+          <SectionParts />
+          <div style={{height: 80}}/>
+          <SectionTorque />
+        </div>
+      </main>
+
+      {TweaksPanel && (
+        <TweaksPanel title="Tweaks">
+          <TweakSection label="Accent">
+            <TweakColor
+              label="Colour"
+              value={tweaks.accent}
+              onChange={(v) => setTweak("accent", v)}
+              options={["#003a78", "#5a1a1a", "#2f5b3a", "#1c2840"]}
+            />
+          </TweakSection>
+          <TweakSection label="Density">
+            <TweakRadio
+              label="Type"
+              value={tweaks.density}
+              onChange={(v) => setTweak("density", v)}
+              options={[
+                { value: "compact", label: "Compact" },
+                { value: "comfortable", label: "Normal" },
+                { value: "spacious", label: "Roomy" },
+              ]}
+            />
+          </TweakSection>
+        </TweaksPanel>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+
+</body>
+</html>
