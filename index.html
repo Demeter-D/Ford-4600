@@ -97,7 +97,9 @@
       border-bottom: 1px solid var(--rule-strong);
     }
     .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0 10px; }
-    .topbar-brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .topbar-brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; cursor: pointer; user-select: none; transition: opacity .15s ease; }
+    .topbar-brand:hover { opacity: 0.7; }
+    .topbar-brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
     .topbar-mark { font-family: "Playfair Display"; font-weight: 800; font-size: 22px; line-height: 1; letter-spacing: -0.01em; color: var(--ink); }
     .topbar-mark .it { font-style: italic; font-weight: 500; }
     .topbar-num { font-family: "Playfair Display"; font-weight: 800; font-size: 22px; color: var(--blue); letter-spacing: -0.02em; }
@@ -363,6 +365,14 @@
     .doc { max-width: 100%; padding: 0; }
     .proc-body { display: block !important; }
   }
+
+  /* Shift pattern visual */
+  .shift-card { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0 8px; }
+  .shift-pane { background: var(--paper); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 24px 20px 20px; text-align: center; }
+  .shift-pane svg { max-width: 240px; width: 100%; height: auto; display: block; margin: 0 auto; }
+  .shift-label { font-family: "Playfair Display"; font-weight: 700; font-size: 19px; margin-top: 14px; color: var(--ink); letter-spacing: -0.01em; }
+  .shift-cap { font-family: "Newsreader"; font-style: italic; font-size: 14px; color: var(--ink-3); margin-top: 4px; }
+  @media (max-width: 600px) { .shift-card { grid-template-columns: 1fr; gap: 18px; } }
 
   button { font-family: inherit; }
 </style>
@@ -1745,6 +1755,87 @@ function SectionOverview() {
         will inject diesel into your bloodstream. Use rag and distance.
       </div>
 
+      <h3>Shift pattern</h3>
+      <p>
+        The 4600 carries an 8&nbsp;×&nbsp;2 transmission — a 4-speed main gearbox combined with a
+        2-range selector, giving eight forward gears and two reverse. Both levers must be in neutral
+        with the clutch depressed before the starter will turn. The <strong>main</strong> lever
+        carries the reverse gate; the <strong>range</strong> lever simply slides between High and
+        Low and is best changed with the tractor stopped.
+      </p>
+
+      <div className="shift-card">
+        <div className="shift-pane">
+          <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Main gearbox shift gate, 4 forward and 1 reverse">
+            <rect x="14" y="14" width="212" height="192" fill="none" stroke="#c9bfa9" strokeWidth="1" strokeDasharray="3 3"/>
+            <g stroke="#1c2840" strokeWidth="6" strokeLinecap="round" fill="none" opacity="0.18">
+              <line x1="90" y1="60" x2="90" y2="170"/>
+              <line x1="160" y1="60" x2="160" y2="170"/>
+              <line x1="90" y1="115" x2="160" y2="115"/>
+              <line x1="90" y1="60" x2="58" y2="40"/>
+            </g>
+            <g stroke="#1c2840" strokeWidth="2.5" strokeLinecap="round" fill="none">
+              <line x1="90" y1="60" x2="90" y2="170"/>
+              <line x1="160" y1="60" x2="160" y2="170"/>
+              <line x1="90" y1="115" x2="160" y2="115"/>
+              <line x1="90" y1="60" x2="58" y2="40"/>
+            </g>
+            <g fill="#1c2840">
+              <circle cx="90" cy="60" r="3.5"/>
+              <circle cx="90" cy="170" r="3.5"/>
+              <circle cx="160" cy="60" r="3.5"/>
+              <circle cx="160" cy="170" r="3.5"/>
+            </g>
+            <circle cx="58" cy="40" r="3.5" fill="#b8392e"/>
+            <g fontFamily="Playfair Display, Georgia, serif" fontWeight="700" fontSize="20" fill="#1c2840" textAnchor="middle">
+              <text x="90" y="48">1</text>
+              <text x="90" y="194">2</text>
+              <text x="160" y="48">3</text>
+              <text x="160" y="194">4</text>
+            </g>
+            <text x="40" y="34" fontFamily="Playfair Display, Georgia, serif" fontWeight="700" fontStyle="italic" fontSize="18" fill="#b8392e" textAnchor="middle">R</text>
+            <line x1="125" y1="115" x2="125" y2="82" stroke="#1c2840" strokeWidth="3" strokeLinecap="round"/>
+            <circle cx="125" cy="76" r="12" fill="#003a78" stroke="#1c2840" strokeWidth="1.5"/>
+            <ellipse cx="121" cy="72" rx="3.5" ry="2" fill="#cad6e6" opacity="0.65"/>
+            <text x="120" y="212" fontFamily="IBM Plex Sans, sans-serif" fontSize="9" fill="#7b7565" textAnchor="middle" letterSpacing="2.4">NEUTRAL</text>
+          </svg>
+          <div className="shift-label">Main gearbox</div>
+          <div className="shift-cap">4 forward · 1 reverse</div>
+        </div>
+
+        <div className="shift-pane">
+          <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="High / Low range selector">
+            <rect x="14" y="14" width="212" height="192" fill="none" stroke="#c9bfa9" strokeWidth="1" strokeDasharray="3 3"/>
+            <line x1="120" y1="58" x2="120" y2="172" stroke="#1c2840" strokeWidth="6" strokeLinecap="round" opacity="0.18"/>
+            <line x1="120" y1="58" x2="120" y2="172" stroke="#1c2840" strokeWidth="2.5" strokeLinecap="round"/>
+            <circle cx="120" cy="58" r="3.5" fill="#1c2840"/>
+            <circle cx="120" cy="172" r="3.5" fill="#1c2840"/>
+            <g fontFamily="Playfair Display, Georgia, serif" fontWeight="700" fontSize="18" fill="#1c2840" textAnchor="middle">
+              <text x="120" y="44">HIGH</text>
+              <text x="120" y="200">LOW</text>
+            </g>
+            {/* tortoise / hare hints */}
+            <g fontFamily="IBM Plex Sans, sans-serif" fontSize="9" fill="#7b7565" textAnchor="middle" letterSpacing="1.5">
+              <text x="120" y="30">ROAD · LIGHT WORK</text>
+              <text x="120" y="216">FIELDWORK · HEAVY</text>
+            </g>
+            <line x1="135" y1="58" x2="135" y2="92" stroke="#1c2840" strokeWidth="3" strokeLinecap="round"/>
+            <circle cx="135" cy="98" r="12" fill="#003a78" stroke="#1c2840" strokeWidth="1.5"/>
+            <ellipse cx="131" cy="94" rx="3.5" ry="2" fill="#cad6e6" opacity="0.65"/>
+          </svg>
+          <div className="shift-label">Range selector</div>
+          <div className="shift-cap">High / Low — gives 8 forward, 2 reverse</div>
+        </div>
+      </div>
+
+      <div className="callout">
+        <span className="callout-tag">Combining the levers</span>
+        Low range × 1st gear is the slowest crawl, used for heavy implement work or starting on a hill.
+        High range × 4th is the road-travel gear. Pick the range first, then shift the main gearbox as
+        ground speed allows. Always come to a stop before moving the range lever — the synchros are on
+        the main gears only.
+      </div>
+
       <h3>Specifications</h3>
       <div className="specblock">
         {Object.entries(SPECS).map(([k, v]) => (
@@ -2213,7 +2304,15 @@ function App() {
     <div className="app">
       <header className="topbar">
         <div className="topbar-inner">
-          <div className="topbar-brand">
+          <div
+            className="topbar-brand"
+            onClick={() => goTo("overview")}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo("overview"); } }}
+            role="button"
+            tabIndex={0}
+            title="Back to cover"
+            aria-label="Back to cover"
+          >
             <span className="topbar-mark">Ford</span>
             <span className="topbar-num">4600</span>
           </div>
